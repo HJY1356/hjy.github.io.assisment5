@@ -297,11 +297,22 @@
     var dg = $("docs-grid");
     if (dg && Array.isArray(D.docs)) {
       dg.innerHTML = D.docs.map(function (doc) {
-        return '<a class="doc-card reveal" href="' + safe(doc.file) + '" target="_blank" rel="noopener">' +
+        return '<div class="doc-card reveal" data-doc="' + safe(doc.file) + '" tabindex="0" role="button">' +
           '<div class="doc-cat">' + safe(doc.cat) + "</div>" +
           '<div class="doc-row"><h3>' + safe(doc.name) + '</h3><span class="doc-go">阅读 →</span></div>' +
-          '<p>' + safe(doc.desc) + "</p></a>";
+          '<p>' + safe(doc.desc) + "</p>" +
+          '<a class="doc-newtab" href="' + safe(doc.file) + '" target="_blank" rel="noopener" title="在新标签打开独立阅读页">独立页 ↗</a></div>';
       }).join("");
+      Array.prototype.forEach.call(dg.querySelectorAll(".doc-card"), function (card) {
+        function openDoc() { showDocModal(card.getAttribute("data-doc")); }
+        card.addEventListener("click", function (e) {
+          if (e.target.closest && e.target.closest(".doc-newtab")) return;
+          openDoc();
+        });
+        card.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDoc(); }
+        });
+      });
     }
 
     var c = D.contact || {};
@@ -463,6 +474,36 @@
     });
     canvas.addEventListener("mouseleave", function () { mouse.x = mouse.y = -9999; });
     resize(); draw();
+  }
+
+  /* ---------- 文档正文弹窗（页内直接阅读，无需跳转外部文件） ---------- */
+  function showDocModal(file) {
+    var content = (window.DOCS_CONTENT || {})[file];
+    var meta = (D.docs || []).filter(function (d) { return d.file === file; })[0] || {};
+    var html = '<div class="dm-backdrop" id="dm-backdrop"></div>' +
+      '<div class="dm" role="dialog" aria-modal="true" aria-label="' + safe(meta.name || "项目文档") + '">' +
+        '<div class="dm-head">' +
+          '<div class="dm-titles"><div class="dm-cat">' + safe(meta.cat || "") + " · PROJECT DOC</div>" +
+            '<h2>' + safe(meta.name || "项目文档") + '</h2>' +
+            '<div class="dm-desc">' + safe(meta.desc || "") + "</div></div>" +
+          '<div class="dm-ops">' +
+            '<a class="dm-newtab" href="' + safe(file) + '" target="_blank" rel="noopener" title="在新标签打开独立阅读页">独立页 ↗</a>' +
+            '<button class="dm-close" id="dm-close" type="button" aria-label="关闭">×</button>' +
+          "</div>" +
+        "</div>" +
+        '<div class="dm-body doc-prose">' + (content || "<p>文档内容暂不可用。</p>") + "</div>" +
+      "</div>";
+    var wrap = document.createElement("div");
+    wrap.id = "dm-root";
+    wrap.innerHTML = html;
+    document.body.appendChild(wrap);
+    document.body.style.overflow = "hidden";
+    function close() { var r = $("dm-root"); if (r) r.remove(); document.body.style.overflow = ""; }
+    $("dm-close").addEventListener("click", close);
+    $("dm-backdrop").addEventListener("click", close);
+    document.addEventListener("keydown", function esc(e) {
+      if (e.key === "Escape") { close(); document.removeEventListener("keydown", esc); }
+    });
   }
 
   /* ---------- 导航滚动高亮（scrollspy） ---------- */
