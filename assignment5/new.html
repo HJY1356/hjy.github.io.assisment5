@@ -1,32 +1,30 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="zh-CN" data-page-node-id="79B5YXVdjAexLmLpSeoPEU">
+<head data-page-node-id="BMrzel6j6McsA78ds3HHqw">
+<meta charset="UTF-8" data-page-node-id="ylwmQZLCB7gNdaf3jSzfyo">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="bd6i8F0XLTUdlsDOsjwbdC">
 <title>何静怡的课桌 · 3D 互动作品集</title>
 <style>
 /* ============================================================
- * DESK.CSS —— 3D 课桌主题单文件版
+ * DESK.CSS —— 3D 立体课桌主题单文件版（真实物品建模）
  * ============================================================ */
 :root {
   --paper: #FAF8F5; --ink: #202622; --ink-soft: #5E6A62; --line: #E2DCD2;
   --accent: #3F6B5E; --accent-2: #C8794A; --dark: #1B2420; --card: #FFFFFF;
-  --wood-1: #C9A87C; --wood-2: #B48E61; --wood-3: #9C774D; --mat: #F4EFE6;
-  --radius: 14px; --shadow: 0 10px 30px rgba(45,32,20,.12);
+  --wood-1: #D3B389; --wood-2: #BC9768; --wood-3: #9E7850;
+  --rx: -58deg; --ry: -10deg; --sc: .9;
   --serif: "Noto Serif SC","Songti SC","SimSun",serif;
   --sans: "PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
-  --rx: 54deg; --ry: -8deg; --sc: 1;
 }
 :root[data-theme="dark"] {
-  --paper: #1A1F1C; --ink: #E8EDE9; --ink-soft: #9AA79F;
-  --line: #2E3A33; --card: #222C26; --mat: #262E28;
-  --wood-1: #5A4632; --wood-2: #4A3928; --wood-3: #3A2C1E;
-  --shadow: 0 12px 34px rgba(0,0,0,.42);
+  --paper: #141A17; --ink: #E8EDE9; --ink-soft: #9AA79F;
+  --line: #2E3A33; --card: #222C26; --dark: #101512;
+  --wood-1: #6B543C; --wood-2: #594432; --wood-3: #443323;
 }
 * { margin:0; padding:0; box-sizing:border-box; }
 html { scroll-behavior:smooth; }
 body { font-family:var(--sans); color:var(--ink); background:var(--paper);
-  line-height:1.75; -webkit-font-smoothing:antialiased; transition:background .35s,color .35s; overflow:hidden; }
+  line-height:1.75; -webkit-font-smoothing:antialiased; overflow:hidden; }
 img { max-width:100%; display:block; }
 a { color:inherit; text-decoration:none; }
 ::selection { background:var(--accent); color:#fff; }
@@ -37,128 +35,200 @@ button { font-family:inherit; }
 /* ---------- 顶部细栏 ---------- */
 .desk-bar { position:fixed; top:0; left:0; right:0; z-index:120;
   display:flex; align-items:center; justify-content:space-between; padding:11px 24px;
-  background:color-mix(in srgb,var(--paper) 82%,transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+  background:color-mix(in srgb,var(--paper) 85%,transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
 .desk-bar .brand { font-family:var(--serif); font-weight:700; font-size:16px; letter-spacing:.5px; }
 .desk-bar .brand small { color:var(--accent); font-weight:400; font-family:var(--sans); font-size:12px; letter-spacing:1px; }
-.bar-ops { display:flex; align-items:center; gap:12px; }
-.palette { display:flex; align-items:center; gap:7px; }
+.bar-ops { display:flex; align-items:center; gap:9px; }
+.palette { display:flex; align-items:center; gap:7px; margin-right:6px; }
 .palette-dot { width:13px; height:13px; border-radius:50%; border:2px solid transparent; background:var(--dot);
   cursor:pointer; padding:0; box-shadow:0 0 0 1px color-mix(in srgb,var(--dot) 40%,transparent); transition:transform .2s,box-shadow .2s; }
 .palette-dot:hover { transform:scale(1.25); }
 .palette-dot.active { box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--dot); transform:scale(1.12); }
-.bar-btn, .lamp-btn { height:34px; border-radius:18px; border:1px solid var(--line); background:var(--card);
-  color:var(--ink); font-size:13px; cursor:pointer; padding:0 12px; transition:transform .22s,box-shadow .22s; }
-.lamp-btn { width:34px; padding:0; font-size:17px; }
-.bar-btn:hover, .lamp-btn:hover { transform:translateY(-2px); box-shadow:var(--shadow); }
+.bar-btn, .lamp-btn { height:32px; border-radius:16px; border:1px solid var(--line); background:var(--card);
+  color:var(--ink); font-size:13px; cursor:pointer; padding:0 11px; transition:transform .2s,box-shadow .2s; }
+.lamp-btn { width:32px; padding:0; font-size:16px; }
+.bar-btn:hover, .lamp-btn:hover { transform:translateY(-2px); box-shadow:0 6px 18px rgba(0,0,0,.14); }
 
 /* ---------- 3D 舞台 ---------- */
-.scene { position:fixed; inset:0; overflow:hidden;
-  perspective: 1400px; perspective-origin:50% 44%;
-  background:
-    radial-gradient(900px 700px at 50% 38%, color-mix(in srgb,var(--wood-1) 30%,var(--paper)), var(--paper) 78%);
-  cursor:grab; touch-action:none; user-select:none;
-}
+.scene { position:fixed; inset:0; overflow:hidden; perspective:1400px; perspective-origin:50% 42%;
+  background:radial-gradient(900px 760px at 50% 38%, color-mix(in srgb,var(--wood-1) 24%,var(--paper)), var(--paper) 80%);
+  cursor:grab; touch-action:none; user-select:none; }
 .scene.grabbing { cursor:grabbing; }
 .ambient { position:absolute; inset:0; pointer-events:none;
-  background:radial-gradient(620px 420px at 84% 10%, rgba(255,229,170,.28), transparent 70%),
-             radial-gradient(500px 500px at 10% 92%, rgba(0,0,0,.10), transparent 72%);
-  transition:opacity .4s; }
+  background:radial-gradient(620px 460px at 82% 8%, rgba(255,229,170,.32), transparent 70%),
+             radial-gradient(520px 520px at 8% 90%, rgba(0,0,0,.10), transparent 72%); }
 :root[data-theme="dark"] .ambient { opacity:.45; }
 #dust-canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; }
+.floor-shadow { position:absolute; left:50%; top:76%; width:min(940px,84vw); height:210px; transform:translate(-50%,-50%);
+  background:radial-gradient(ellipse at center, rgba(30,20,10,.24), transparent 70%); filter:blur(12px); pointer-events:none; }
 
-.desk3d {
-  position:absolute; left:50%; top:52%; width:min(940px,88vw); height:min(620px,74vh);
-  margin-left:calc(min(940px,88vw) / -2); margin-top:calc(min(620px,74vh) / -2);
-  transform-style:preserve-3d;
-  transform:translateZ(0) rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--sc));
-  will-change:transform;
-}
-.desk3d.smooth { transition:transform .55s cubic-bezier(.2,.8,.2,1); }
+/* 3D 世界：原点在桌面几何中心 */
+.world { position:absolute; left:50%; top:45%; width:0; height:0; transform-style:preserve-3d;
+  transform:rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--sc)); will-change:transform; }
+.world.smooth { transition:transform .55s cubic-bezier(.2,.8,.2,1); }
+.table, .objects { position:absolute; left:0; top:0; transform-style:preserve-3d; }
 
-/* 桌面 */
-.tabletop {
-  position:absolute; inset:0; transform-style:preserve-3d;
-  border-radius:20px; padding:34px 36px 28px;
+/* ---------- 通用 3D 盒子 ---------- */
+.box { position:absolute; left:0; top:0; transform-style:preserve-3d; }
+.face { position:absolute; left:0; top:0; backface-visibility:hidden;
+  display:flex; align-items:center; justify-content:center; overflow:hidden; }
+/* 木纹桌面顶面：真实木板拼接纹理 */
+.wood-top { border-radius:8px;
   background:
-    radial-gradient(rgba(60,50,40,.05) 1px, transparent 1px) 0 0/22px 22px,
-    linear-gradient(155deg, var(--mat), color-mix(in srgb,var(--mat) 90%,var(--wood-1)));
-  border:1px solid color-mix(in srgb,var(--wood-3) 45%,transparent);
-  box-shadow:0 30px 70px rgba(40,26,12,.30), inset 0 1px 0 rgba(255,255,255,.55);
-  transform:translateZ(0);
-}
-.desk-edge { position:absolute; left:0; right:0; bottom:-16px; height:18px; border-radius:0 0 12px 12px;
-  background:linear-gradient(180deg,var(--wood-2),var(--wood-3)); transform:translateZ(-6px) rotateX(-90deg);
-  transform-origin:top; box-shadow:0 10px 24px rgba(0,0,0,.25); }
-.desk-leg { position:absolute; bottom:-150px; width:26px; height:150px; border-radius:4px;
-  background:linear-gradient(90deg,var(--wood-3),var(--wood-2),var(--wood-3)); transform:translateZ(-40px); }
-.desk-leg-l { left:46px; } .desk-leg-r { right:46px; }
-.mat-pin { position:absolute; width:14px; height:14px; border-radius:50%;
-  background:radial-gradient(circle at 35% 30%, #f6d98a, #b9893d); box-shadow:0 2px 4px rgba(0,0,0,.3); transform:translateZ(4px); }
-.mat-pin-l { top:14px; left:14px; } .mat-pin-r { top:14px; right:14px; }
-.mat-head { text-align:center; margin-bottom:20px; transform:translateZ(2px); }
-.mat-kicker { font-size:11px; letter-spacing:4px; color:var(--accent); font-weight:600; }
-.mat-head h1 { font-family:var(--serif); font-size:clamp(26px,4vw,40px); margin:8px 0 4px; letter-spacing:1px; }
-.mat-head h1 em { font-style:normal; color:var(--accent); }
-.mat-tagline { font-size:clamp(13px,1.6vw,16px); color:var(--ink-soft); min-height:26px; }
+    repeating-linear-gradient(91deg, rgba(90,60,30,.05) 0 1px, transparent 1px 14px),
+    linear-gradient(88deg,
+      var(--wood-1) 0 176px, var(--wood-2) 176px 179px,
+      var(--wood-1) 179px 352px, var(--wood-3) 352px 355px,
+      var(--wood-2) 355px 528px, var(--wood-1) 528px 704px,
+      var(--wood-2) 704px 707px, var(--wood-1) 707px 880px);
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.12), inset 0 0 70px rgba(60,40,20,.16); }
+.wood-side { background:linear-gradient(180deg,var(--wood-2),var(--wood-3));
+  border-top:2px solid rgba(255,255,255,.14); }
+.wood-leg  { background:linear-gradient(90deg,var(--wood-3),var(--wood-1),var(--wood-3)); border-radius:2px; }
+.wood-leg.f-top { background:var(--wood-3); }
+
+/* ---------- 物件通用：hover / 拾取 ---------- */
+.obj { cursor:pointer; transform-style:preserve-3d; transition:transform .42s cubic-bezier(.2,.8,.2,1); }
+.obj:hover { transform:translate3d(var(--x), calc(var(--y) - 24px), calc(var(--z) + 18px)) rotateY(var(--ry0)) scale(1.04) !important; }
+.obj.picked { transform:translate3d(var(--x), calc(var(--y) - 130px), calc(var(--z) + 90px)) rotateY(0deg) rotateX(-18deg) scale(1.16) !important; z-index:50; }
+
+/* ---------- 学生证：塑封卡 + 挂绳孔 + 证件照 + 信息栏 + 条码 ---------- */
+.card-face { flex-direction:column; align-items:stretch; justify-content:flex-start; padding:13px 13px 9px;
+  background:linear-gradient(160deg,#F7FAFC,#E7EEF3); border:2px solid #CFDCE6; border-radius:11px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.8), inset 0 0 18px rgba(70,110,140,.08); color:#25455A; }
+.lanyard { position:absolute; top:6px; left:50%; width:26px; height:7px; transform:translateX(-50%);
+  border-radius:6px; background:#B9C7D2; box-shadow:inset 0 1px 2px rgba(0,0,0,.2); }
+.lanyard::after { content:""; position:absolute; top:1px; left:50%; width:5px; height:5px; transform:translateX(-50%);
+  border-radius:50%; background:#7E96A8; }
+.card-hd { display:flex; align-items:center; gap:5px; margin-top:9px; padding-bottom:7px; border-bottom:1px solid #D2E0EA; }
+.card-emblem { font-size:18px; }
+.card-hd b { font-family:var(--serif); font-size:16px; letter-spacing:2px; }
+.card-hd small { font-size:8px; letter-spacing:1px; color:#839AA9; margin-left:auto; }
+.card-mid { display:flex; gap:10px; margin-top:10px; align-items:center; }
+.card-photo { flex:none; width:52px; height:68px; border-radius:4px; position:relative; overflow:hidden;
+  background:linear-gradient(160deg,#C7D8E8,#95B2CC); border:1px solid #B4C7D6; }
+.card-photo::before { content:""; position:absolute; width:20px; height:20px; border-radius:50%; background:#5A6B7B;
+  left:50%; top:14px; transform:translateX(-50%); }
+.card-photo::after { content:""; position:absolute; width:40px; height:28px; border-radius:20px 20px 0 0; background:#5A6B7B;
+  left:50%; bottom:-3px; transform:translateX(-50%); }
+.card-fields { flex:1; display:flex; flex-direction:column; gap:3px; font-size:9.5px; color:#2C4A5E; }
+.card-fields div { display:flex; gap:5px; white-space:nowrap; overflow:hidden; }
+.card-fields i { font-style:normal; color:#8AA0AE; flex:none; }
+.card-barcode { height:20px; margin-top:9px; border-radius:2px;
+  background:repeating-linear-gradient(90deg,#2C3E4B 0 2px,transparent 2px 4px,#2C3E4B 4px 5px,transparent 5px 8px,#2C3E4B 8px 11px,transparent 11px 13px); }
+.card-sub { font-size:8.5px; color:#7E97A8; text-align:center; margin-top:5px; letter-spacing:.5px; }
+.card-edge { background:linear-gradient(180deg,#DCE6EE,#BCCBD6); border:1px solid #AFC0CC; }
+
+/* ---------- 作品笔记本：布纹硬壳 + 书脊 + 烫金标签 + 绑带 + 纸叠 ---------- */
+.book-cover { flex-direction:column; background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 2px, transparent 2px 5px),
+    linear-gradient(150deg,#8E5A5A,#6E3F3F);
+  border:1px solid #5C3333; border-radius:4px 9px 9px 4px; color:#F7EFE3;
+  box-shadow:inset 6px 0 12px rgba(0,0,0,.22), inset 0 0 30px rgba(0,0,0,.10); }
+.book-spine { position:absolute; left:0; top:0; bottom:0; width:20px;
+  background:linear-gradient(90deg,#4E2A2A,#6E3F3F 70%,#8E5A5A); border-right:1px solid rgba(0,0,0,.25); }
+.book-band { position:absolute; right:30px; top:0; bottom:0; width:9px; background:linear-gradient(90deg,#33201A,#4A3028,#33201A);
+  box-shadow:2px 0 4px rgba(0,0,0,.25); }
+.book-label { margin-left:18px; border:1px solid rgba(240,214,160,.5); border-radius:3px; padding:14px 12px;
+  display:flex; flex-direction:column; align-items:center; gap:5px; background:rgba(0,0,0,.10); }
+.book-label small { font-size:9px; letter-spacing:2px; color:#E5C98E; }
+.book-label b { font-family:var(--serif); font-size:18px; letter-spacing:2px; color:#FBF2DE; }
+.book-label span { font-size:9px; color:#DEC7A8; }
+.book-sticker { position:absolute; right:52px; bottom:16px; width:34px; height:34px; border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#F0D28C,#C99A4E); color:#6E3F3F; font-size:18px;
+  display:flex; align-items:center; justify-content:center; box-shadow:0 2px 6px rgba(0,0,0,.25); }
+.book-pages { background:repeating-linear-gradient(0deg,#F5F0E6 0 2px,#D8D0C0 2px 3px);
+  border-top:1px solid #E8E0D2; border-bottom:1px solid #C9BEA9; }
+.book-spine-side { background:linear-gradient(180deg,#6E3F3F,#4E2A2A); }
+.book-ribbon { position:absolute; width:10px; height:46px; background:linear-gradient(180deg,#C99A4E,#E0B96E);
+  border-radius:0 0 3px 3px; box-shadow:1px 2px 4px rgba(0,0,0,.22); clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%); }
+
+/* ---------- 项目文件夹：牛皮纸 + 标签页 + 金属夹 + 露出纸叠 ---------- */
+.folder-cover { flex-direction:column; align-items:flex-start; justify-content:center; padding:0 24px;
+  background:linear-gradient(155deg,#E4C39A,#CFA372); border:1px solid #B98B5A; border-radius:6px; color:#5B3D22;
+  box-shadow:inset 0 0 24px rgba(120,75,30,.12); }
+.folder-tab { position:absolute; top:-17px; left:18px; width:74px; height:20px; border-radius:7px 7px 0 0;
+  background:linear-gradient(180deg,#F0D5B0,#E4C39A); border:1px solid #B98B5A; border-bottom:0;
+  font-size:10px; letter-spacing:1.5px; font-weight:700; color:#7A5230;
+  display:flex; align-items:center; justify-content:center; }
+.folder-label { display:flex; flex-direction:column; gap:5px; padding:12px 16px; border:1px dashed rgba(120,75,30,.45);
+  border-radius:3px; background:rgba(255,250,240,.45); width:100%; }
+.folder-label small { font-size:9px; letter-spacing:2px; color:#936B43; }
+.folder-label b { font-family:var(--serif); font-size:18px; letter-spacing:1px; }
+.folder-label span { font-size:10px; color:#8A6640; }
+.folder-clip { position:absolute; top:10px; right:20px; width:22px; height:34px; border-radius:4px;
+  background:linear-gradient(90deg,#9AA3A8,#D6DDE0,#8C969B); box-shadow:0 2px 4px rgba(0,0,0,.2); }
+.folder-pages { background:repeating-linear-gradient(0deg,#FAF7F0 0 2px,#DCD5C7 2px 3px); border:1px solid #C8BEA8; }
+.folder-edge { background:linear-gradient(180deg,#CFA372,#B98B5A); }
+
+/* ---------- 便利贴：一叠黄纸 + 顶部胶条 + 手写线 + 卷角 ---------- */
+.note-face { flex-direction:column; align-items:stretch; justify-content:flex-start; padding:26px 18px 14px;
+  background:linear-gradient(160deg,#FFF2A6,#F7DF72); border:1px solid #E4C84E; border-radius:2px; color:#5C4A1E; }
+.note-glue { position:absolute; top:0; left:0; right:0; height:20px;
+  background:linear-gradient(180deg,rgba(205,170,50,.20),transparent); border-bottom:1px dashed rgba(180,145,40,.25); }
+.note-lines { display:flex; flex-direction:column; gap:8px; width:100%; }
+.note-lines b { font-family:var(--serif); font-size:16px; letter-spacing:1px; }
+.note-lines span { font-size:11px; color:#8A7330; }
+.note-lines i { display:block; height:1px; background:rgba(150,120,40,.28); }
+.note-curl { position:absolute; right:0; bottom:0; width:32px; height:32px;
+  background:linear-gradient(135deg,transparent 48%,#E7CE66 50%,#FBF0B4 100%);
+  box-shadow:-2px -2px 5px rgba(0,0,0,.12); border-radius:0 0 2px 0; }
+.note-stack { background:repeating-linear-gradient(0deg,#F7DF72 0 2px,#E4C84E 2px 3px); }
+
+/* ---------- 信封：牛皮纸 + 三角封口 + 邮票 + 邮戳 + 地址线 ---------- */
+.env-face { flex-direction:column; align-items:stretch; justify-content:flex-end; padding:0 20px 14px;
+  background:linear-gradient(155deg,#F3E4CC,#E3CEAC); border:1px solid #CDB28A; border-radius:3px; color:#6B4E2E; }
+.env-flap { position:absolute; top:0; left:0; right:0; height:78px;
+  background:linear-gradient(180deg,#EAD7B8,#F1E1C6); clip-path:polygon(0 0,100% 0,50% 100%);
+  box-shadow:0 2px 4px rgba(90,60,30,.16); border-bottom:1px solid rgba(140,100,60,.2); }
+.env-stamp { position:absolute; top:10px; right:12px; width:36px; height:42px; border:2px dotted #B08A5E;
+  background:#FBF6EC; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  font-size:17px; line-height:1; box-shadow:0 1px 3px rgba(0,0,0,.12); }
+.env-stamp small { font-size:8px; color:#9A744C; margin-top:2px; }
+.env-postmark { position:absolute; top:24px; right:52px; width:44px; height:44px; border-radius:50%;
+  border:1.5px dashed rgba(90,70,50,.45); opacity:.7; }
+.env-postmark::after { content:"西安"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-size:9px; color:rgba(90,70,50,.6); }
+.env-addr { display:flex; flex-direction:column; gap:6px; margin-bottom:6px; }
+.env-addr b { font-family:var(--serif); font-size:13px; }
+.env-addr i { display:block; height:1px; width:80%; background:rgba(120,90,55,.35); }
+.env-hint { font-size:9px; color:#A2825C; letter-spacing:1px; }
+.env-edge { background:linear-gradient(180deg,#E3CEAC,#CDB28A); }
+
+/* ---------- 咖啡杯：圆柱杯身 + 咖啡液面 + 把手 + 杯垫 ---------- */
+.cup-wall { background:linear-gradient(180deg,color-mix(in srgb,var(--c) 26%,#F7F2E9),color-mix(in srgb,var(--c) 48%,#E2D9CB));
+  filter:brightness(var(--shade,1)); border-top:1px solid rgba(255,255,255,.45); }
+.cup-rim { border-radius:50%; background:radial-gradient(circle at 50% 50%,#F7F3EC 0 62%,#E7DFD3 63% 100%);
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.6); }
+.coffee { display:block; width:88%; height:88%; border-radius:50%;
+  background:radial-gradient(circle at 42% 38%,#A9764E 0 30%,#6B452C 60%,#4A2E1C 100%);
+  box-shadow:inset 0 3px 8px rgba(0,0,0,.4); position:relative; }
+.coffee::after { content:""; position:absolute; left:26%; top:26%; width:46%; height:46%; border-radius:50%;
+  background:radial-gradient(circle,#F3E6D2 0 40%,rgba(243,230,210,.4) 42%,transparent 70%); }
+.cup-handle { position:absolute; left:50%; top:50%; width:58px; height:62px; margin-left:-29px; margin-top:-31px;
+  border:11px solid color-mix(in srgb,var(--c) 36%,#EFE8DD); border-radius:50%; border-left-color:transparent;
+  box-shadow:2px 3px 6px rgba(0,0,0,.15); }
+.cup-pad { border-radius:50%; background:radial-gradient(circle,#C7A67C,#A58256);
+  border:2px solid rgba(90,60,30,.3); box-shadow:0 4px 12px rgba(0,0,0,.15); }
+
+/* 标题浮层 */
+.scene-title { position:absolute; left:50%; top:74px; transform:translateX(-50%); z-index:60; text-align:center;
+  pointer-events:none; width:90%; }
+.scene-kicker { font-size:11px; letter-spacing:4px; color:var(--accent); font-weight:600; }
+.scene-title h1 { font-family:var(--serif); font-size:clamp(24px,3.6vw,38px); margin:6px 0 2px; letter-spacing:1px; }
+.scene-title h1 em { font-style:normal; color:var(--accent); }
+.scene-tagline { font-size:clamp(12px,1.5vw,15px); color:var(--ink-soft); min-height:24px; }
 .cursor { color:var(--accent-2); font-weight:700; animation:blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity:0; } }
-.mat-hint { margin-top:10px; display:inline-block; font-size:12px; color:var(--ink-soft);
-  background:color-mix(in srgb,var(--accent) 10%,var(--card)); border:1px dashed color-mix(in srgb,var(--accent) 40%,transparent);
-  padding:5px 14px; border-radius:999px; }
-.corner-stamp { position:absolute; right:22px; bottom:14px; font-size:10px; letter-spacing:2px;
-  color:var(--ink-soft); opacity:.7; transform:translateZ(2px); }
-
-/* ---------- 桌上物件（3D 立体） ---------- */
-.items { display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(2,1fr); gap:18px 20px;
-  height:calc(100% - 150px); transform-style:preserve-3d; }
-.item {
-  position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center;
-  padding:14px; border:1px solid var(--line); border-radius:14px;
-  background:var(--card); color:var(--ink); cursor:pointer; text-align:center;
-  box-shadow:var(--shadow); transform-style:preserve-3d;
-  transform:translateZ(var(--z,22px)) rotateZ(var(--rz,0deg));
-  transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .35s;
-  will-change:transform;
-}
-.item::before { /* 胶带 */
-  content:""; position:absolute; top:-9px; left:50%; transform:translateX(-50%) rotate(-3deg) translateZ(1px);
-  width:52px; height:17px; background:color-mix(in srgb,var(--accent-2) 38%,#f3e2b8);
-  border-left:1px dashed rgba(0,0,0,.08); border-right:1px dashed rgba(0,0,0,.08); opacity:.85;
-}
-.item:nth-child(2n)::before { transform:translateX(-50%) rotate(3deg) translateZ(1px); }
-.item::after { /* 立体厚度阴影 */
-  content:""; position:absolute; inset:0; border-radius:14px; z-index:-1;
-  background:color-mix(in srgb,var(--wood-3) 55%,#000);
-  transform:translateZ(-12px); filter:blur(1px); opacity:.55;
-}
-.item:hover, .item:focus-visible {
-  transform:translateZ(calc(var(--z,22px) + 46px)) rotateZ(0deg) scale(1.04);
-  border-color:var(--accent); box-shadow:0 26px 50px rgba(40,26,12,.30); outline:none; z-index:5;
-}
-.item.picked {
-  transform:translateZ(190px) rotateX(-42deg) scale(1.12);
-  border-color:var(--accent); box-shadow:0 34px 70px rgba(40,26,12,.4); z-index:8;
-}
-.item-ico { font-size:42px; line-height:1; margin-bottom:8px; filter:drop-shadow(0 5px 6px rgba(0,0,0,.18));
-  transition:transform .3s; }
-.item:hover .item-ico { transform:scale(1.13) rotate(-5deg); }
-.item-name { font-family:var(--serif); font-size:18px; font-weight:700; }
-.item-sub { font-size:12px; color:var(--ink-soft); margin-top:2px; }
-.item-badge { position:absolute; top:9px; right:9px; font-size:10px; color:var(--accent);
-  background:color-mix(in srgb,var(--accent) 12%,var(--card)); border-radius:999px; padding:1px 7px; }
-.item-coffee { background:linear-gradient(155deg, var(--card), color-mix(in srgb,var(--accent-2) 12%,var(--card))); }
-.item-steam { position:absolute; font-size:20px; top:-6px; right:16px; opacity:0; pointer-events:none; }
-.item-coffee:hover .item-steam, .item-coffee.steaming .item-steam { animation:steam 1.4s ease-out infinite; }
-@keyframes steam { 0% { opacity:0; transform:translateY(6px); } 40% { opacity:.8; } 100% { opacity:0; transform:translateY(-16px); } }
 
 .view-hud { position:absolute; left:50%; bottom:18px; transform:translateX(-50%); z-index:60;
   display:flex; align-items:center; gap:10px; font-size:12px; color:var(--ink-soft);
-  background:color-mix(in srgb,var(--card) 86%,transparent); border:1px solid var(--line);
-  padding:7px 16px; border-radius:999px; backdrop-filter:blur(8px); box-shadow:var(--shadow);
+  background:color-mix(in srgb,var(--card) 88%,transparent); border:1px solid var(--line);
+  padding:7px 16px; border-radius:999px; backdrop-filter:blur(8px); box-shadow:0 6px 20px rgba(0,0,0,.10);
   pointer-events:none; transition:opacity .4s; }
 .view-hud i { font-style:normal; opacity:.5; }
 
-/* ---------- 物品详情面板（摊开的纸） ---------- */
+/* ---------- 物品详情面板 ---------- */
 .pm-backdrop { position:fixed; inset:0; background:rgba(18,14,10,.6); z-index:400; opacity:0; pointer-events:none; transition:opacity .25s; }
 .pm-backdrop.show { opacity:1; pointer-events:auto; }
 .pm { position:fixed; z-index:401; top:50%; left:50%; transform:translate(-50%,-46%) scale(.97);
@@ -196,7 +266,7 @@ button { font-family:inherit; }
 
 .works-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
 .work-card { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden;
-  box-shadow:var(--shadow); display:flex; flex-direction:column; transition:transform .25s,box-shadow .25s,border-color .25s; }
+  box-shadow:0 6px 20px rgba(31,40,34,.08); display:flex; flex-direction:column; transition:transform .25s,box-shadow .25s,border-color .25s; }
 .work-card:hover { transform:translateY(-4px); border-color:var(--accent); box-shadow:0 16px 36px rgba(31,40,34,.16); }
 .work-cover { height:130px; position:relative; overflow:hidden; background:var(--dark); }
 .work-cover img { width:100%; height:100%; object-fit:cover; }
@@ -220,7 +290,7 @@ button { font-family:inherit; }
 
 .docs-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
 .doc-card { display:block; padding:16px 18px; border:1px solid var(--line); border-radius:12px; background:var(--card);
-  cursor:pointer; box-shadow:var(--shadow); transition:transform .25s,border-color .25s,box-shadow .25s; }
+  cursor:pointer; box-shadow:0 6px 20px rgba(31,40,34,.08); transition:transform .25s,border-color .25s,box-shadow .25s; }
 .doc-card:hover { transform:translateY(-4px); border-color:var(--accent); box-shadow:0 14px 30px rgba(31,40,34,.14); }
 .doc-cat { font-size:10px; letter-spacing:2px; color:var(--accent); }
 .doc-row { display:flex; align-items:center; justify-content:space-between; margin:6px 0; }
@@ -241,7 +311,6 @@ button { font-family:inherit; }
 .sub-links { display:flex; flex-wrap:wrap; gap:16px; font-size:13px; color:var(--ink-soft); }
 .sub-links a { color:var(--accent); text-decoration:underline; }
 
-/* 二级弹窗：作品详情 / 文档正文 */
 .mv-backdrop { position:fixed; inset:0; background:rgba(10,15,12,.66); z-index:500; animation:mvFade .2s; }
 .mv { position:fixed; z-index:501; top:50%; left:50%; transform:translate(-50%,-50%);
   width:min(800px,94vw); max-height:90vh; display:flex; flex-direction:column;
@@ -296,7 +365,7 @@ button { font-family:inherit; }
 
 .back-top { position:fixed; right:22px; bottom:24px; z-index:110; width:42px; height:42px; border-radius:50%;
   border:1px solid var(--line); background:var(--card); color:var(--ink); font-size:18px; cursor:pointer;
-  box-shadow:var(--shadow); opacity:0; pointer-events:none; transform:translateY(10px); transition:opacity .25s,transform .25s; }
+  box-shadow:0 6px 20px rgba(0,0,0,.14); opacity:0; pointer-events:none; transform:translateY(10px); transition:opacity .25s,transform .25s; }
 .back-top.show { opacity:1; pointer-events:auto; transform:none; }
 .back-top:hover { background:var(--accent); color:#fff; }
 .toast { position:fixed; bottom:66px; left:50%; z-index:600; transform:translateX(-50%) translateY(14px); opacity:0;
@@ -305,74 +374,68 @@ button { font-family:inherit; }
 .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
 
 @media (max-width:760px) {
-  .desk-bar { padding:9px 14px; }
-  .desk3d { width:92vw; height:70vh; }
-  .tabletop { padding:22px 16px 16px; }
-  .items { gap:10px; height:calc(100% - 128px); }
-  .item { padding:8px; }
-  .item-ico { font-size:30px; margin-bottom:4px; }
-  .item-name { font-size:14px; } .item-sub { font-size:10px; }
-  .works-grid, .docs-grid { grid-template-columns:1fr; }
-  .pm-head, .pm-body, .mv-head, .mv-body { padding-left:18px; padding-right:18px; }
+  .desk-bar { padding:9px 12px; }
+  .desk-bar .brand small { display:none; }
   .palette { display:none; }
   .view-hud { font-size:10px; gap:6px; padding:6px 10px; }
+  .pm-head, .pm-body, .mv-head, .mv-body { padding-left:18px; padding-right:18px; }
+  .works-grid, .docs-grid { grid-template-columns:1fr; }
 }
 
 </style>
 </head>
-<body>
-<div class="progress-bar" id="progress-bar"></div>
+<body data-page-node-id="4xwVP8feAIu8FnWtBUoTUE">
+<div class="progress-bar" id="progress-bar" data-page-node-id="ZqFTjy4q9G9HIwMa9LTKQY"></div>
 
-<nav class="desk-bar">
-  <div class="brand"><span class="brand-ico">🪵</span> <span id="desk-title">何静怡的课桌</span> <small>/ 3D Desk</small></div>
-  <div class="bar-ops">
-    <div class="palette" id="palette" role="group" aria-label="切换主题配色"></div>
-    <button class="bar-btn" id="reset-view" type="button" title="复位视角" aria-label="复位视角">⟳ 视角</button>
-    <button class="lamp-btn" id="lamp-toggle" type="button" title="开关台灯 · 切换明暗主题" aria-label="切换明暗主题">💡</button>
+<nav class="desk-bar" data-page-node-id="NbYX07GlHumQ47bLqJPTY2">
+  <div class="brand" data-page-node-id="T6odnisCL4j1lCyRFhsY03"><span class="brand-ico" data-page-node-id="ga8hFpoP3pp70NRxlTqBfG">🪵</span> <span id="desk-title" data-page-node-id="8ADETp5swodS3Ky0GlfStv">何静怡的课桌</span> <small data-page-node-id="ENRtEmjfjxaPQPFM5VHR2O">/ 3D Desk</small></div>
+  <div class="bar-ops" data-page-node-id="Xudh8otAT2B2lcGQbOHvbN">
+    <div class="palette" id="palette" role="group" aria-label="切换主题配色" data-page-node-id="qMpXGRgmG13BCygF86q9XC"></div>
+    <button class="bar-btn" id="zoom-out" type="button" title="拉远" aria-label="拉远" data-page-node-id="wcqjmGSDwCFJo2yGutofsB">－</button>
+    <button class="bar-btn" id="zoom-in" type="button" title="拉近" aria-label="拉近" data-page-node-id="UGr551PXFNIUqtvDqlW49c">＋</button>
+    <button class="bar-btn" id="reset-view" type="button" title="复位视角" aria-label="复位视角" data-page-node-id="iGEn5q3v5OmxmHrHbLZrfN">⟳ 视角</button>
+    <button class="lamp-btn" id="lamp-toggle" type="button" title="开关台灯 · 切换明暗主题" aria-label="切换明暗主题" data-page-node-id="I8x3A9pDOVCU0zvUuWLjxO">💡</button>
   </div>
 </nav>
 
-<main class="scene" id="scene">
-  <div class="ambient"></div>
-  <canvas id="dust-canvas"></canvas>
+<main class="scene" id="scene" data-page-node-id="D8D95H9w1jIvp6ewcBsQPO">
+  <div class="ambient" data-page-node-id="b1SsKSJH4NLRBRR0DYXpsP"></div>
+  <canvas id="dust-canvas" data-page-node-id="1bwL3nqGrMH4mPU5fVPlDI"></canvas>
+  <div class="floor-shadow" data-page-node-id="W576y7ZurbtrEA4B4jH4bI"></div>
 
-  <div class="desk3d" id="desk3d">
-    <div class="tabletop" id="tabletop">
-      <div class="mat-pin mat-pin-l"></div>
-      <div class="mat-pin mat-pin-r"></div>
-      <div class="mat-head">
-        <div class="mat-kicker">MY DESK · 2026</div>
-        <h1>你好，我是 <em id="desk-name">何静怡</em></h1>
-        <p class="mat-tagline"><span id="desk-tagline"></span><span class="cursor" id="cursor">|</span></p>
-        <div class="mat-hint">拖动旋转视角 · 点击物件「拿起打开」</div>
-      </div>
-      <div class="items" id="items"></div>
-      <div class="corner-stamp">3D DESK · 何静怡 · 2025106004</div>
-    </div>
-    <div class="desk-edge"></div>
-    <div class="desk-leg desk-leg-l"></div>
-    <div class="desk-leg desk-leg-r"></div>
+  <!-- 3D 世界：原点在桌面中心 -->
+  <div class="world" id="world" data-page-node-id="4dVrgS7r6ZnwCrQ7ecurP5">
+    <!-- 立体桌子 -->
+    <div class="table" id="table" data-page-node-id="iLVkkxHHVigWSgugAsicju"></div>
+    <!-- 桌上立体物件 -->
+    <div class="objects" id="objects" data-page-node-id="QyuQGrXvcR7jHvo2SMa24M"></div>
   </div>
 
-  <div class="view-hud" id="view-hud">
-    <span>🖱 拖动画面转动视角</span><i>·</i><span>点击物件拿起打开</span><i>·</i><span>滚轮缩放</span>
+  <div class="scene-title" data-page-node-id="x3LgwCZgZBXdAWFCy2TsAW">
+    <div class="scene-kicker" data-page-node-id="xTZLK2v05xEOWHqNK7UwkU">MY DESK · 2026</div>
+    <h1 data-page-node-id="OTYNMeLytDfK74vP8aNgux">你好，我是 <em id="desk-name" data-page-node-id="6f4CAzKomqWVFyHWPL4KFp">何静怡</em></h1>
+    <p class="scene-tagline" data-page-node-id="TywNqyq1mI06dC6A4ym09y"><span id="desk-tagline" data-page-node-id="DTDrKFx0Rj7aXRyHgkSZn2"></span><span class="cursor" id="cursor" data-page-node-id="Er61A0LzrsctAd7yMPF1PW">|</span></p>
+  </div>
+
+  <div class="view-hud" id="view-hud" data-page-node-id="B66FXVX0Ivih3am75WBbGk">
+    <span data-page-node-id="glebzm6E85MnHl8L88Fsyc">🖱 拖动旋转视角</span><i data-page-node-id="Z2T5KCFJwMPQbA7QB2sRyi">·</i><span data-page-node-id="Hr8eoxJGwR7OGv06IHL7CB">滚轮拉近拉远</span><i data-page-node-id="cYbHCto6TFbOO82c3jdRc0">·</i><span data-page-node-id="X2jmi2rkWFx9iAgH4SrCVw">点击物件拾取打开</span>
   </div>
 </main>
 
-<button class="back-top" id="back-top" aria-label="返回" title="复位视角">↑</button>
+<button class="back-top" id="back-top" aria-label="复位视角" title="复位视角" data-page-node-id="uqXxSdFCwPtAhC5iDESxT3">↑</button>
 
 <!-- 物品详情面板（摊开的纸） -->
-<div class="pm-backdrop" id="pm-backdrop"></div>
-<section class="pm" id="pm" role="dialog" aria-modal="true" aria-label="物品详情">
-  <div class="pm-head">
-    <div class="pm-ico" id="pm-ico"></div>
-    <div class="pm-titles"><div class="pm-kicker" id="pm-kicker"></div><h2 id="pm-title"></h2></div>
-    <button class="pm-close" id="pm-close" type="button" aria-label="关闭">×</button>
+<div class="pm-backdrop" id="pm-backdrop" data-page-node-id="LmHNq2D7ie2HkifV1g8UUm"></div>
+<section class="pm" id="pm" role="dialog" aria-modal="true" aria-label="物品详情" data-page-node-id="Hg3MBz8DjWuxn2qAdMT88u">
+  <div class="pm-head" data-page-node-id="SVHDGADXuunRrxtpdYST0o">
+    <div class="pm-ico" id="pm-ico" data-page-node-id="T9CgHqBiUY70kZajBUEpwf"></div>
+    <div class="pm-titles" data-page-node-id="Z572BCbRDKDYiFkZwNwBl7"><div class="pm-kicker" id="pm-kicker" data-page-node-id="N2KU5Pmi2peHXBIfj4Olmb"></div><h2 id="pm-title" data-page-node-id="qt481ckZ6E5Y1KsPT8xVeo"></h2></div>
+    <button class="pm-close" id="pm-close" type="button" aria-label="关闭" data-page-node-id="0YXqo5GxRWlrmXQ7XGl4zz">×</button>
   </div>
-  <div class="pm-body" id="pm-body"></div>
+  <div class="pm-body" id="pm-body" data-page-node-id="OEn7wfJzs4jRNvVmS6TEUQ"></div>
 </section>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" data-page-node-id="TR9wekiqMSR14QLYHQA1zQ"></div>
 
 <script>
 /* ============================================================
@@ -589,7 +652,9 @@ window.DOCS_CONTENT = {"docs/readme.html": "<h1 id=\"readme\">README · 个人�
 </script>
 <script>
 /* ============================================================
- * DESK.JS —— 课桌主题交互（自包含单文件版）
+ * DESK.JS —— 3D 立体课桌主题（真实物品建模 · 自包含单文件版）
+ * 纯 CSS 3D：俯视立体木桌 + 真实样式的平放/立体物品
+ * 拖动旋转视角、拉近拉远、点击拾取物件
  * ============================================================ */
 (function () {
   "use strict";
@@ -599,8 +664,14 @@ window.DOCS_CONTENT = {"docs/readme.html": "<h1 id=\"readme\">README · 个人�
   var S = D.settings || {};
   function $(id) { return document.getElementById(id); }
   function safe(s) { return String(s == null ? "" : s); }
-  function q(sel, root) { return (root || document).querySelector(sel); }
   function qa(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function px(n) { return Math.round(n * 100) / 100 + "px"; }
+  function el(tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
 
   /* ---------- 配色 ---------- */
   var THEMES = {
@@ -638,7 +709,7 @@ window.DOCS_CONTENT = {"docs/readme.html": "<h1 id=\"readme\">README · 个人�
     var saved = null; try { saved = localStorage.getItem("portfolio-preset"); } catch (e) {}
     applyPreset(saved || cur);
   }
-  /* 台灯：切换明暗 */
+  /* 台灯 */
   function initLamp() {
     var saved = null; try { saved = localStorage.getItem("portfolio-theme"); } catch (e) {}
     if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
@@ -654,28 +725,24 @@ window.DOCS_CONTENT = {"docs/readme.html": "<h1 id=\"readme\">README · 个人�
       if (dark) document.documentElement.removeAttribute("data-theme");
       else document.documentElement.setAttribute("data-theme", "dark");
       try { localStorage.setItem("portfolio-theme", dark ? "light" : "dark"); } catch (e) {}
-      sync();
-      toast(dark ? "开灯啦 ☀" : "关灯，进入夜间模式 🌙");
+      sync(); toast(dark ? "开灯啦 ☀" : "关灯，夜间模式 🌙");
     });
   }
 
-  /* ---------- 通用提示 ---------- */
   var toastTimer;
   function toast(msg) {
-    var t = $("toast");
-    t.textContent = msg; t.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 1900);
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove("show"); }, 1900);
   }
 
   /* ---------- 打字机 ---------- */
   function initTyping() {
-    var el = $("desk-tagline"), curEl = $("cursor");
-    if (!el || S.typing === false) { if (curEl) curEl.style.display = "none"; return; }
-    var text = P.tagline || ""; el.textContent = ""; var i = 0;
+    var el2 = $("desk-tagline"), curEl = $("cursor");
+    if (!el2 || S.typing === false) { if (curEl) curEl.style.display = "none"; return; }
+    var text = P.tagline || ""; el2.textContent = ""; var i = 0;
     function tick() {
-      if (i <= text.length) { el.textContent = text.slice(0, i); i++; setTimeout(tick, 65); }
-      else if (curEl) { setTimeout(function () { curEl.style.display = "none"; }, 1400); }
+      if (i <= text.length) { el2.textContent = text.slice(0, i); i++; setTimeout(tick, 65); }
+      else if (curEl) setTimeout(function () { curEl.style.display = "none"; }, 1400);
     }
     setTimeout(tick, 350);
   }
@@ -687,8 +754,7 @@ window.DOCS_CONTENT = {"docs/readme.html": "<h1 id=\"readme\">README · 个人�
     function resize() {
       W = c.clientWidth; H = c.clientHeight;
       c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var n = Math.min(55, Math.max(24, Math.floor(W / 26)));
-      pts = [];
+      var n = Math.min(55, Math.max(24, Math.floor(W / 26))); pts = [];
       for (var i = 0; i < n; i++) pts.push({
         x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.8 + .6,
         vx: (Math.random() - .5) * .18, vy: -(Math.random() * .22 + .05), a: Math.random() * .35 + .12
@@ -708,30 +774,241 @@ window.DOCS_CONTENT = {"docs/readme.html": "<h1 id=\"readme\">README · 个人�
     window.addEventListener("resize", resize); resize(); draw();
   }
 
-  /* ---------- 3D 视角：拖动旋转 / 滚轮缩放 / 复位 ---------- */
-  var DEF = { rx: 54, ry: -8, sc: 1 };
+  /* ---------- 通用 3D 盒子 ----------
+   * w=宽(X), d=深(Z), t=厚(Y)；中心在元素原点
+   * f-top 朝上(-Y)承载正面内容，f-front 朝前(+Z)是前侧面
+   */
+  function makeBox(w, d, t, cls) {
+    var box = el("div", "box" + (cls ? " " + cls : ""));
+    function face(name, fw, fh, tf) {
+      var f = el("div", "face f-" + name);
+      f.style.width = px(fw); f.style.height = px(fh);
+      f.style.left = "50%"; f.style.top = "50%";
+      f.style.marginLeft = px(-fw / 2); f.style.marginTop = px(-fh / 2);
+      f.style.transform = tf;
+      return f;
+    }
+    box.appendChild(face("front",  w, t, "translateZ(" + px(d / 2) + ")"));
+    box.appendChild(face("back",   w, t, "rotateY(180deg) translateZ(" + px(d / 2) + ")"));
+    box.appendChild(face("right",  d, t, "rotateY(90deg) translateZ(" + px(w / 2) + ")"));
+    box.appendChild(face("left",   d, t, "rotateY(-90deg) translateZ(" + px(w / 2) + ")"));
+    box.appendChild(face("top",    w, d, "rotateX(90deg) translateZ(" + px(t / 2) + ")"));
+    box.appendChild(face("bottom", w, d, "rotateX(-90deg) translateZ(" + px(t / 2) + ")"));
+    return box;
+  }
+
+  /* ---------- 建桌子（立体木桌面 + 四条桌腿 + 横撑） ---------- */
+  var TW = 880, TD = 560, TT = 18, LEG = 320, LEGW = 28;
+  function buildTable() {
+    var t = $("table"); t.innerHTML = "";
+    var top = makeBox(TW, TD, TT, "tbl-top");
+    qa(".f-top", top).forEach(function (f) { f.classList.add("wood-top"); });
+    qa(".f-front,.f-back,.f-left,.f-right,.f-bottom", top).forEach(function (f) { f.classList.add("wood-side"); });
+    t.appendChild(top);
+    var lx = TW / 2 - 54, lz = TD / 2 - 54, ly = TT / 2 + LEG / 2;
+    [[-lx,-lz],[lx,-lz],[-lx,lz],[lx,lz]].forEach(function (p) {
+      var leg = makeBox(LEGW, LEGW, LEG, "tbl-leg");
+      qa(".face", leg).forEach(function (f) { f.classList.add("wood-leg"); });
+      leg.style.transform = "translate3d(" + px(p[0]) + "," + px(ly) + "," + px(p[1]) + ")";
+      t.appendChild(leg);
+    });
+    // 左右两侧横撑，增加真实桌架感
+    var barY = TT / 2 + LEG * .72;
+    [-lz, lz].forEach(function (z) {
+      var bar = makeBox(lx * 2 - LEGW, 16, 16, "tbl-bar");
+      qa(".face", bar).forEach(function (f) { f.classList.add("wood-side"); });
+      bar.style.transform = "translate3d(0," + px(barY) + "," + px(z) + ")";
+      t.appendChild(bar);
+    });
+  }
+
+  /* ---------- 各物件真实建模 ---------- */
+  function buildCard(o) {
+    var box = makeBox(o.w, o.d, o.t, "it-card");
+    qa(".f-top", box).forEach(function (f) {
+      f.classList.add("card-face");
+      f.innerHTML =
+        '<span class="lanyard"></span>' +
+        '<div class="card-hd"><span class="card-emblem">🎓</span><b>学生证</b><small>STUDENT ID</small></div>' +
+        '<div class="card-mid"><div class="card-photo"></div>' +
+        '<div class="card-fields">' +
+          '<div><i>姓名</i>' + safe(P.name || "") + '</div>' +
+          '<div><i>学号</i>' + safe(P.studentId || "") + '</div>' +
+          '<div><i>专业</i>' + safe((P.major || "").split("·")[0].trim()) + '</div>' +
+          '<div><i>状态</i>' + safe(P.status || "") + '</div>' +
+        '</div></div>' +
+        '<div class="card-barcode"></div>' +
+        '<div class="card-sub">点我 · 关于我 / 技能</div>';
+    });
+    qa(".f-front,.f-back,.f-left,.f-right", box).forEach(function (f) { f.classList.add("card-edge"); });
+    return box;
+  }
+  function buildBook(o) {
+    var box = makeBox(o.w, o.d, o.t, "it-book");
+    qa(".f-top", box).forEach(function (f) {
+      f.classList.add("book-cover");
+      f.innerHTML =
+        '<span class="book-spine"></span>' +
+        '<span class="book-band"></span>' +
+        '<div class="book-label"><small>MY PORTFOLIO</small><b>作品笔记本</b><span>4 件课程作业 · 2025—2026</span></div>' +
+        '<span class="book-sticker">✦</span>';
+    });
+    qa(".f-right,.f-front,.f-back", box).forEach(function (f) { f.classList.add("book-pages"); });
+    qa(".f-left", box).forEach(function (f) { f.classList.add("book-spine-side"); });
+    var rib = el("div", "book-ribbon");
+    rib.style.transform = "translate3d(" + px(o.w * .28) + "," + px(o.t / 2 + 16) + "," + px(o.d / 2 + 3) + ")";
+    box.appendChild(rib);
+    return box;
+  }
+  function buildFolder(o) {
+    var box = makeBox(o.w, o.d, o.t, "it-folder");
+    qa(".f-top", box).forEach(function (f) {
+      f.classList.add("folder-cover");
+      f.innerHTML =
+        '<span class="folder-tab">DOCS</span>' +
+        '<div class="folder-label"><small>PROJECT ARCHIVE</small><b>项目文件夹</b><span>9 份过程文档</span></div>' +
+        '<span class="folder-clip"></span>';
+    });
+    qa(".f-front,.f-right,.f-back", box).forEach(function (f) { f.classList.add("folder-pages"); });
+    qa(".f-left", box).forEach(function (f) { f.classList.add("folder-edge"); });
+    return box;
+  }
+  function buildNote(o) {
+    var box = makeBox(o.w, o.d, o.t, "it-note");
+    qa(".f-top", box).forEach(function (f) {
+      f.classList.add("note-face");
+      f.innerHTML =
+        '<span class="note-glue"></span>' +
+        '<div class="note-lines"><b>我的经历</b><span>2025 — 至今</span><i></i><i></i><i></i></div>' +
+        '<span class="note-curl"></span>';
+    });
+    qa(".f-front,.f-right,.f-back,.f-left", box).forEach(function (f) { f.classList.add("note-stack"); });
+    return box;
+  }
+  function buildEnvelope(o) {
+    var box = makeBox(o.w, o.d, o.t, "it-env");
+    qa(".f-top", box).forEach(function (f) {
+      f.classList.add("env-face");
+      f.innerHTML =
+        '<span class="env-flap"></span>' +
+        '<span class="env-stamp">📮<small>80分</small></span>' +
+        '<span class="env-postmark"></span>' +
+        '<div class="env-addr"><b>To: 未来的我</b><i></i><i></i></div>' +
+        '<div class="env-hint">点我 · 联系我</div>';
+    });
+    qa(".f-front,.f-back,.f-left,.f-right", box).forEach(function (f) { f.classList.add("env-edge"); });
+    return box;
+  }
+  function buildCup(o) {
+    var box = el("div", "box it-cup");
+    var r = o.w / 2, h = o.h, N = 20, seg = 2 * Math.PI * r / N + 1.2;
+    for (var i = 0; i < N; i++) {
+      var a = (i / N) * 360;
+      var f = el("div", "face cup-wall");
+      f.style.width = px(seg); f.style.height = px(h);
+      f.style.left = "50%"; f.style.top = "50%";
+      f.style.marginLeft = px(-seg / 2); f.style.marginTop = px(-h / 2);
+      f.style.transform = "rotateY(" + a.toFixed(1) + "deg) translateZ(" + px(r) + ")";
+      f.style.setProperty("--shade", (0.70 + 0.30 * Math.cos((a - 40) * Math.PI / 180)).toFixed(3));
+      box.appendChild(f);
+    }
+    var rim = el("div", "face cup-rim");
+    rim.style.width = px(2 * r); rim.style.height = px(2 * r);
+    rim.style.left = "50%"; rim.style.top = "50%";
+    rim.style.marginLeft = px(-r); rim.style.marginTop = px(-r);
+    rim.style.transform = "rotateX(90deg) translateZ(" + px(h / 2) + ")";
+    rim.innerHTML = '<span class="coffee"></span>';
+    box.appendChild(rim);
+    var pad = el("div", "face cup-pad");
+    pad.style.width = px(2 * r + 46); pad.style.height = px(2 * r + 46);
+    pad.style.left = "50%"; pad.style.top = "50%";
+    pad.style.marginLeft = px(-(r + 23)); pad.style.marginTop = px(-(r + 23));
+    pad.style.transform = "rotateX(90deg) translateZ(" + px(-h / 2 - 2) + ")";
+    box.appendChild(pad);
+    var hd = el("div", "cup-handle");
+    hd.style.transform = "translate3d(" + px(r + 16) + ",0,0) rotateY(90deg)";
+    box.appendChild(hd);
+    return box;
+  }
+
+  /* ---------- 桌上真实物品定义（平放 w宽×d深×t厚，杯立起 h高） ---------- */
+  var OBJS = [
+    { key:"about",    kind:"card",     ico:"🪪", name:"学生证",     sub:"关于我 · 技能",   w:150, d:212, t:8,  x:-262, z:-125, ry0:-9 },
+    { key:"works",    kind:"book",     ico:"📓", name:"作品笔记本", sub:"4 件课程作业",   w:196, d:248, t:34, x:0,    z:-135, ry0:3  },
+    { key:"docs",     kind:"folder",   ico:"📁", name:"项目文件夹", sub:"9 份项目文档",   w:206, d:246, t:26, x:262,  z:-125, ry0:8  },
+    { key:"timeline", kind:"note",     ico:"📌", name:"便利贴",     sub:"经历时间线",     w:142, d:142, t:12, x:-262, z:135,  ry0:-6 },
+    { key:"contact",  kind:"envelope", ico:"✉️", name:"信封",       sub:"联系我",         w:206, d:132, t:8,  x:0,    z:150,  ry0:4  },
+    { key:"coffee",   kind:"cup",      ico:"☕", name:"咖啡杯",     sub:"点我有点小惊喜",  w:96,  d:96,  h:110, x:262,  z:135,  ry0:0  }
+  ];
+  var BUILDERS = { card:buildCard, book:buildBook, folder:buildFolder, note:buildNote, envelope:buildEnvelope, cup:buildCup };
+  var QUOTES = [
+    "在叙事与界面之间，慢慢来 ☕", "好设计是让人少费力气，多生感受。",
+    "休息一下，灵感常在杯沿冒出来 ✨", "把复杂留给自己，把清爽交给读者。",
+    "今天也要好好做东西呀 📓"
+  ];
+  var quoteIdx = 0;
+  var picked = null;
+
+  function buildObjects() {
+    var host = $("objects"); host.innerHTML = "";
+    OBJS.forEach(function (o) {
+      var holder = el("div", "obj it-" + o.kind);
+      holder.setAttribute("data-item", o.key);
+      holder.style.setProperty("--c", o.c || "var(--accent)");
+      var thick = o.kind === "cup" ? o.h : o.t;
+      var y = -TT / 2 - thick / 2;   // 底面贴合桌面顶面
+      holder.style.setProperty("--x", px(o.x));
+      holder.style.setProperty("--y", px(y));
+      holder.style.setProperty("--z", px(o.z));
+      holder.style.setProperty("--ry0", o.ry0 + "deg");
+      holder.style.transform = "translate3d(" + px(o.x) + "," + px(y) + "," + px(o.z) + ") rotateY(" + o.ry0 + "deg)";
+      holder.appendChild(BUILDERS[o.kind](o));
+      holder.addEventListener("click", function () {
+        if (view.dragged) return;
+        if (o.key === "coffee") {
+          toast(QUOTES[quoteIdx++ % QUOTES.length]);
+          holder.style.transform = "translate3d(" + px(o.x) + "," + px(y - 42) + "," + px(o.z) + ") rotateY(0deg)";
+          setTimeout(function () {
+            holder.style.transform = "translate3d(" + px(o.x) + "," + px(y) + "," + px(o.z) + ") rotateY(" + o.ry0 + "deg)";
+          }, 260);
+          return;
+        }
+        if (picked && picked !== holder) picked.classList.remove("picked");
+        picked = holder;
+        holder.classList.add("picked");   // 拿起：抬升 + 转向镜头
+        setTimeout(function () { openPanel(o.key); }, 380);
+      });
+      host.appendChild(holder);
+    });
+    $("desk-title").textContent = (P.name || "我") + "的课桌";
+    $("desk-name").textContent = P.name || "我";
+    document.title = (P.name || "我") + "的课桌 · 3D 互动作品集";
+  }
+  function releasePicked() { if (picked) { picked.classList.remove("picked"); picked = null; } }
+
+  /* ---------- 3D 视角：拖动旋转 / 滚轮拉近拉远 / 复位 ---------- */
+  var DEF = { rx: -58, ry: -10, sc: .9 };
+  function fitScale() {
+    var w = window.innerWidth;
+    return w < 760 ? .56 : (w < 1100 ? .76 : .92);
+  }
+  DEF.sc = fitScale();
   var view = { rx: DEF.rx, ry: DEF.ry, sc: DEF.sc, dragged: false };
   function applyView(smooth) {
     var r = document.documentElement.style;
     r.setProperty("--rx", view.rx.toFixed(1) + "deg");
     r.setProperty("--ry", view.ry.toFixed(1) + "deg");
     r.setProperty("--sc", view.sc.toFixed(3));
-    var d = $("desk3d");
-    if (d) d.classList.toggle("smooth", !!smooth);
-    var back = $("back-top");
-    if (back) back.classList.toggle("show",
+    $("world").classList.toggle("smooth", !!smooth);
+    $("back-top").classList.toggle("show",
       Math.abs(view.rx - DEF.rx) > 4 || Math.abs(view.ry - DEF.ry) > 4 || Math.abs(view.sc - DEF.sc) > .04);
   }
-  function resetView() {
-    view.rx = DEF.rx; view.ry = DEF.ry; view.sc = DEF.sc;
-    applyView(true);
-    toast("视角已复位 ⟳");
-  }
+  function resetView() { view.rx = DEF.rx; view.ry = DEF.ry; view.sc = DEF.sc; applyView(true); toast("视角已复位 ⟳"); }
+  function zoom(delta) { view.sc = Math.max(.45, Math.min(1.55, view.sc + delta)); applyView(true); }
   function initView() {
-    var scene = $("scene");
-    var start = null, moved = false;
+    var scene = $("scene"), start = null, moved = false;
     function down(e) {
-      if (e.target.closest && e.target.closest(".desk-bar")) return; // 顶部按钮不拖
+      if (e.target.closest && e.target.closest(".desk-bar")) return;
       start = { x: e.clientX, y: e.clientY, rx: view.rx, ry: view.ry, id: e.pointerId };
       moved = false; view.dragged = false;
     }
@@ -739,13 +1016,12 @@ window.DOCS_CONTENT = {"docs/readme.html": "<h1 id=\"readme\">README · 个人�
       if (!start) return;
       var dx = e.clientX - start.x, dy = e.clientY - start.y;
       if (!moved && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
-        moved = true; view.dragged = true;
-        scene.classList.add("grabbing");
+        moved = true; view.dragged = true; scene.classList.add("grabbing");
         try { scene.setPointerCapture(start.id); } catch (err) {}
       }
       if (!moved) return;
-      view.ry = Math.max(-46, Math.min(46, start.ry + dx * .22));
-      view.rx = Math.max(18, Math.min(76, start.rx - dy * .20));
+      view.ry = Math.max(-70, Math.min(70, start.ry + dx * .28));
+      view.rx = Math.max(-82, Math.min(-24, start.rx - dy * .22));   // 始终保持俯视，不翻到桌底
       applyView(false);
     }
     function up(e) {
@@ -759,96 +1035,38 @@ window.DOCS_CONTENT = {"docs/readme.html": "<h1 id=\"readme\">README · 个人�
     scene.addEventListener("pointermove", move);
     scene.addEventListener("pointerup", up);
     scene.addEventListener("pointercancel", up);
-    // 滚轮缩放
     scene.addEventListener("wheel", function (e) {
       e.preventDefault();
-      view.sc = Math.max(.68, Math.min(1.32, view.sc - e.deltaY * .0008));
+      view.sc = Math.max(.45, Math.min(1.55, view.sc - e.deltaY * .0009));
       applyView(false);
     }, { passive: false });
     $("reset-view").addEventListener("click", resetView);
     $("back-top").addEventListener("click", resetView);
-    // 首次进入给一点入场动效
-    view.rx = DEF.rx + 8; view.ry = DEF.ry - 10; view.sc = .94;
+    $("zoom-in").addEventListener("click", function () { zoom(.14); });
+    $("zoom-out").addEventListener("click", function () { zoom(-.14); });
+    window.addEventListener("resize", function () { /* 保持用户视角，不强制重置 */ });
+    // 入场：从略平略远缓缓俯视落到默认视角
+    view.rx = DEF.rx + 12; view.ry = DEF.ry - 14; view.sc = DEF.sc * .86;
     applyView(false);
     setTimeout(function () { view.rx = DEF.rx; view.ry = DEF.ry; view.sc = DEF.sc; applyView(true); }, 120);
-    // 操作几次后淡化提示条
-    var hud = $("view-hud");
-    setTimeout(function () { if (hud) hud.style.opacity = ".45"; }, 7000);
-    applyView(false);
-  }
-
-  /* ---------- 桌上物件定义 ---------- */
-  var ITEMS = [
-    { key: "about",    ico: "🪪", name: "学生证",   sub: "关于我 · 技能",   badge: "01", z: 26, rz: -2 },
-    { key: "works",    ico: "📓", name: "作品笔记本", sub: "4 件课程作业",   badge: "02", z: 34, rz: 1.5 },
-    { key: "docs",     ico: "📁", name: "项目文件夹", sub: "9 份项目文档",   badge: "03", z: 22, rz: -1 },
-    { key: "timeline", ico: "📌", name: "便利贴",   sub: "经历时间线",     badge: "04", z: 30, rz: 2 },
-    { key: "contact",  ico: "✉️", name: "信封",     sub: "联系我",         badge: "05", z: 24, rz: -1.5 },
-    { key: "coffee",   ico: "☕", name: "咖啡杯",   sub: "点我有点小惊喜",              z: 42, rz: 1 }
-  ];
-  var QUOTES = [
-    "在叙事与界面之间，慢慢来 ☕",
-    "好设计是让人少费力气，多生感受。",
-    "休息一下，灵感常在杯沿冒出来 ✨",
-    "把复杂留给自己，把清爽交给读者。",
-    "今天也要好好做东西呀 📓"
-  ];
-  var quoteIdx = 0;
-  var pickedBtn = null;
-
-  function renderItems() {
-    $("desk-title").textContent = (P.name || "我") + "的课桌";
-    $("desk-name").textContent = P.name || "我";
-    document.title = (P.name || "我") + "的课桌 · 3D 互动作品集";
-    $("items").innerHTML = ITEMS.map(function (it) {
-      return '<button type="button" class="item' + (it.key === "coffee" ? " item-coffee" : "") +
-        '" data-item="' + it.key + '" style="--z:' + (it.z || 22) + 'px;--rz:' + (it.rz || 0) + 'deg">' +
-        (it.badge ? '<span class="item-badge">' + it.badge + "</span>" : "") +
-        (it.key === "coffee" ? '<span class="item-steam">♨</span>' : "") +
-        '<span class="item-ico">' + it.ico + "</span>" +
-        '<span class="item-name">' + it.name + "</span>" +
-        '<span class="item-sub">' + it.sub + "</span></button>";
-    }).join("");
-    qa(".item").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        if (view.dragged) return;   // 刚才是拖动视角，不触发拿起
-        var key = btn.getAttribute("data-item");
-        if (key === "coffee") {
-          btn.classList.add("steaming");
-          setTimeout(function () { btn.classList.remove("steaming"); }, 2200);
-          toast(QUOTES[quoteIdx++ % QUOTES.length]);
-          return;
-        }
-        // 拿起动画：物件抬升立起，随后摊开面板
-        if (pickedBtn && pickedBtn !== btn) pickedBtn.classList.remove("picked");
-        pickedBtn = btn;
-        btn.classList.add("picked");
-        setTimeout(function () { openPanel(key); }, 340);
-      });
-    });
-  }
-  function releasePicked() {
-    if (pickedBtn) { pickedBtn.classList.remove("picked"); pickedBtn = null; }
+    setTimeout(function () { var h = $("view-hud"); if (h) h.style.opacity = ".45"; }, 8000);
   }
 
   /* ---------- 面板内容 ---------- */
   var PANEL_META = {
-    about:    { ico: "🪪", kicker: "ABOUT · 关于我",     title: "学生证 · 自我介绍" },
-    works:    { ico: "📓", kicker: "WORKS · 作品集",     title: "作品笔记本 · 四份作业" },
-    docs:     { ico: "📁", kicker: "DOCS · 项目文档",     title: "项目文件夹 · 过程全记录" },
-    timeline: { ico: "📌", kicker: "TIMELINE · 经历",     title: "便利贴 · 走过的路" },
-    contact:  { ico: "✉️", kicker: "CONTACT · 联系",     title: "信封 · 给我写信" }
+    about:    { ico: "🪪", kicker: "ABOUT · 关于我",   title: "学生证 · 自我介绍" },
+    works:    { ico: "📓", kicker: "WORKS · 作品集",   title: "作品笔记本 · 四份作业" },
+    docs:     { ico: "📁", kicker: "DOCS · 项目文档",   title: "项目文件夹 · 过程全记录" },
+    timeline: { ico: "📌", kicker: "TIMELINE · 经历",   title: "便利贴 · 走过的路" },
+    contact:  { ico: "✉️", kicker: "CONTACT · 联系",   title: "信封 · 给我写信" }
   };
-
   function panelHTML(key) {
     var h = "";
     if (key === "about") {
-      h += '<div class="p-sec p-intro">' +
-        '<h3>你好，' + safe(P.name) + '</h3>' +
+      h += '<div class="p-sec p-intro"><h3>你好，' + safe(P.name) + "</h3>" +
         (P.intro || []).map(function (t) { return "<p>" + safe(t) + "</p>"; }).join("") +
-        '<div class="facts">' +
-          [["学号", P.studentId], ["方向", P.major], ["城市", P.location], ["状态", P.status], ["学习", P.years]]
-            .map(function (x) { return '<span class="fact"><b>' + safe(x[0]) + "</b> · " + safe(x[1]) + "</span>"; }).join("") +
+        '<div class="facts">' + [["学号", P.studentId], ["方向", P.major], ["城市", P.location], ["状态", P.status], ["学习", P.years]]
+          .map(function (x) { return '<span class="fact"><b>' + safe(x[0]) + "</b> · " + safe(x[1]) + "</span>"; }).join("") +
         "</div></div>";
       h += '<div class="p-sec"><h3>技能 · 点一行看说明</h3><div class="skill-list">' +
         (D.skills || []).map(function (s, i) {
@@ -882,55 +1100,41 @@ window.DOCS_CONTENT = {"docs/readme.html": "<h1 id=\"readme\">README · 个人�
             "<p>" + safe(doc.desc) + "</p></div>";
         }).join("") + "</div></div>";
     } else if (key === "timeline") {
-      h += '<div class="p-sec"><h3>经历时间线</h3>' +
-        (D.timeline || []).map(function (t) {
-          return '<div class="tl-item"><div class="tl-year">' + safe(t.year) + "</div>" +
-            "<h4>" + safe(t.title) + "</h4><p>" + safe(t.desc) + "</p></div>";
-        }).join("") + "</div>";
+      h += '<div class="p-sec"><h3>经历时间线</h3>' + (D.timeline || []).map(function (t) {
+        return '<div class="tl-item"><div class="tl-year">' + safe(t.year) + "</div><h4>" + safe(t.title) + "</h4><p>" + safe(t.desc) + "</p></div>";
+      }).join("") + "</div>";
     } else if (key === "contact") {
       var c = D.contact || {};
-      h += '<div class="p-sec"><h3>' + safe(c.title) + "</h3>" +
-        "<p style='color:var(--ink-soft)'>" + safe(c.desc) + "</p>" +
-        '<div class="contact-actions">' +
-          '<a class="btn" href="mailto:' + safe(P.email) + '">' + safe(c.buttonText || "给我发邮件") + "</a>" +
-          '<button type="button" class="btn ghost" id="copy-email">复制邮箱</button></div>' +
+      h += '<div class="p-sec"><h3>' + safe(c.title) + "</h3><p style='color:var(--ink-soft)'>" + safe(c.desc) + "</p>" +
+        '<div class="contact-actions"><a class="btn" href="mailto:' + safe(P.email) + '">' + safe(c.buttonText || "给我发邮件") + "</a>" +
+        '<button type="button" class="btn ghost" id="copy-email">复制邮箱</button></div>' +
         '<div class="sub-links"><span>' + safe(P.email) + "</span>" +
-          (c.github && /^https?:\/\//.test(c.github) ? '<a href="' + safe(c.github) + '" target="_blank" rel="noopener">GitHub ↗</a>' : "") +
+        (c.github && /^https?:\/\//.test(c.github) ? '<a href="' + safe(c.github) + '" target="_blank" rel="noopener">GitHub ↗</a>' : "") +
         "</div></div>";
     }
     return h;
   }
-
-  /* ---------- 面板开关 ---------- */
   function openPanel(key) {
     var meta = PANEL_META[key]; if (!meta) return;
-    $("pm-ico").textContent = meta.ico;
-    $("pm-kicker").textContent = meta.kicker;
-    $("pm-title").textContent = meta.title;
-    $("pm-body").innerHTML = panelHTML(key);
-    $("pm-backdrop").classList.add("show");
-    $("pm").classList.add("show");
-    document.body.style.overflow = "hidden";
-    // 技能条动画 + 展开
-    qa(".skill-bar i[data-level]", $("pm-body")).forEach(function (b) {
+    $("pm-ico").textContent = meta.ico; $("pm-kicker").textContent = meta.kicker; $("pm-title").textContent = meta.title;
+    var body = $("pm-body"); body.innerHTML = panelHTML(key);
+    $("pm-backdrop").classList.add("show"); $("pm").classList.add("show");
+    qa(".skill-bar i[data-level]", body).forEach(function (b) {
       setTimeout(function () { b.style.width = b.getAttribute("data-level") + "%"; }, 60);
     });
-    qa(".skill-row", $("pm-body")).forEach(function (row) {
+    qa(".skill-row", body).forEach(function (row) {
       function tg() { row.classList.toggle("expanded"); }
       row.addEventListener("click", tg);
       row.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tg(); } });
     });
-    // 作品详情按钮
-    qa("[data-detail]", $("pm-body")).forEach(function (b) {
+    qa("[data-detail]", body).forEach(function (b) {
       b.addEventListener("click", function () { showOverlay("work", b.getAttribute("data-detail")); });
     });
-    // 文档卡片
-    qa("[data-doc]", $("pm-body")).forEach(function (c) {
+    qa("[data-doc]", body).forEach(function (c) {
       function go() { showOverlay("doc", c.getAttribute("data-doc")); }
       c.addEventListener("click", go);
       c.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
     });
-    // 复制邮箱
     var cp = $("copy-email");
     if (cp) cp.addEventListener("click", function () {
       var mail = safe(P.email);
@@ -940,17 +1144,14 @@ window.DOCS_CONTENT = {"docs/readme.html": "<h1 id=\"readme\">README · 个人�
     });
   }
   function closePanel() {
-    $("pm-backdrop").classList.remove("show");
-    $("pm").classList.remove("show");
-    releasePicked();
+    $("pm-backdrop").classList.remove("show"); $("pm").classList.remove("show"); releasePicked();
   }
 
   /* ---------- 二级弹窗：作品详情 / 文档正文 ---------- */
   function showOverlay(type, key) {
-    var html = "", title = "", kicker = "", sub = "", tags = "", newtab = "", body = "";
+    var title = "", kicker = "", sub = "", tags = "", newtab = "", body = "";
     if (type === "work") {
-      var w = (D.works || []).filter(function (x) { return x.id === key; })[0];
-      if (!w) return;
+      var w = (D.works || []).filter(function (x) { return x.id === key; })[0]; if (!w) return;
       var d = w.detail || {};
       title = w.title; kicker = safe(w.category) + " · " + safe(w.year); sub = safe(w.subtitle);
       tags = (w.tags || []).map(function (t) { return '<span class="tag">' + safe(t) + "</span>"; }).join("");
@@ -974,7 +1175,7 @@ window.DOCS_CONTENT = {"docs/readme.html": "<h1 id=\"readme\">README · 个人�
       newtab = '<a class="mv-newtab" href="' + safe(key) + '" target="_blank" rel="noopener">独立页 ↗</a>';
       body = '<div class="doc-prose">' + (content || "<p>文档内容暂不可用。</p>") + "</div>";
     }
-    html = '<div class="mv-backdrop" id="mv-backdrop"></div>' +
+    var html = '<div class="mv-backdrop" id="mv-backdrop"></div>' +
       '<div class="mv" role="dialog" aria-modal="true" aria-label="' + safe(title) + '">' +
         '<div class="mv-head"><div><div class="mv-cat">' + kicker + "</div><h2>" + safe(title) + "</h2>" +
           (sub ? '<div class="mv-sub">' + safe(sub) + "</div>" : "") +
@@ -990,17 +1191,11 @@ window.DOCS_CONTENT = {"docs/readme.html": "<h1 id=\"readme\">README · 个人�
   }
 
   /* ---------- 启动 ---------- */
-  initPalette();
-  initLamp();
-  initTyping();
-  initDust();
-  initView();
-  renderItems();
+  initPalette(); initLamp(); initTyping(); initDust();
+  buildTable(); buildObjects(); initView();
   $("pm-close").addEventListener("click", closePanel);
   $("pm-backdrop").addEventListener("click", closePanel);
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && !$("mv-root")) closePanel();
-  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("mv-root")) closePanel(); });
 })();
 
 </script>
