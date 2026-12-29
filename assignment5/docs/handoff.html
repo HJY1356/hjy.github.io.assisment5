@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>交接说明 · 项目文档</title>
+<style>
+:root { --paper:#FAF8F5; --ink:#202622; --ink-soft:#5E6A62; --line:#DFDAD2;
+  --accent:#3F6B5E; --accent-2:#C8794A; --dark:#1B2420; --card:#FFFFFF;
+  --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif; }
+:root[data-theme="dark"] { --paper:#141A17; --ink:#E8EDE9; --ink-soft:#9AA79F;
+  --line:#2C3731; --card:#1B241F; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:var(--sans); color:var(--ink); background:var(--paper); line-height:1.8;
+  -webkit-font-smoothing:antialiased; transition:background .3s,color .3s; }
+.wrap { max-width:880px; margin:0 auto; padding:0 24px; }
+.top { position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between;
+  padding:14px 28px; background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+.top .brand { font-family:var(--serif); font-weight:700; font-size:16px; }
+.top .brand span { color:var(--accent); font-weight:400; }
+.top .ops { display:flex; gap:10px; align-items:center; }
+.top a, .top button { font-size:13px; color:var(--accent); border:1px solid var(--line);
+  background:var(--card); padding:7px 14px; border-radius:20px; cursor:pointer; text-decoration:none; font-family:inherit; }
+.top a:hover, .top button:hover { border-color:var(--accent); }
+.hero { background:var(--dark); color:#F5F1EA; padding:52px 0 44px; }
+.hero .kicker { color:#E0A67C; font-size:12px; letter-spacing:3px; }
+.hero h1 { font-family:var(--serif); font-size:clamp(28px,4vw,40px); margin:10px 0 8px; }
+.hero .desc { color:#C1CCC4; font-size:14px; }
+.content { padding:38px 0 80px; }
+.content h1 { font-family:var(--serif); font-size:30px; margin:0 0 20px; }
+.content h2 { font-family:var(--serif); font-size:22px; margin:34px 0 14px; padding-left:12px;
+  border-left:4px solid var(--accent); }
+.content h3 { font-size:17px; margin:24px 0 10px; color:var(--accent); }
+.content p { margin:12px 0; color:var(--ink-soft); }
+.content strong { color:var(--ink); }
+.content ul,.content ol { margin:12px 0 12px 24px; color:var(--ink-soft); }
+.content li { margin:6px 0; }
+.content blockquote { margin:18px 0; padding:12px 18px; background:color-mix(in srgb,var(--accent) 8%,var(--card));
+  border-left:3px solid var(--accent); border-radius:0 8px 8px 0; color:var(--ink-soft); font-size:14px; }
+.content code { font-family:Consolas,"Courier New",monospace; font-size:.9em;
+  background:color-mix(in srgb,var(--accent) 10%,var(--card)); color:var(--accent); padding:2px 6px; border-radius:4px; }
+.content pre { margin:18px 0; padding:18px 20px; background:var(--dark); color:#DCE6DF;
+  border-radius:10px; overflow-x:auto; line-height:1.6; }
+.content pre code { background:none; color:inherit; padding:0; font-size:13px; }
+.content table { width:100%; border-collapse:collapse; margin:18px 0; font-size:14px; }
+.content th,.content td { border:1px solid var(--line); padding:10px 12px; text-align:left; }
+.content th { background:color-mix(in srgb,var(--accent) 10%,var(--card)); color:var(--ink); }
+.content td { color:var(--ink-soft); }
+.content hr { border:0; border-top:1px solid var(--line); margin:28px 0; }
+.content a { color:var(--accent-2); text-decoration:underline; }
+.foot { border-top:1px solid var(--line); padding:24px; text-align:center; color:var(--ink-soft); font-size:13px; }
+@media (max-width:600px) { .top { padding:12px 16px; } .content { padding:26px 0 60px; } }
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand">项目文档 <span>/ Docs</span></div>
+  <div class="ops">
+    <button id="theme-toggle" type="button" title="切换浅色/深色">◐ 主题</button>
+    <a href="../index.html#docs">← 返回首页</a>
+  </div>
+</div>
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">交付 · PROJECT DOC</div>
+    <h1>交接说明</h1>
+    <div class="desc">修改速查、上线步骤与验收清单</div>
+  </div>
+</header>
+<main class="wrap content">
+<h1 id="handoff">HANDOFF · 交接说明</h1>
+<blockquote>
+<p>把这套文件交给你（或下一位维护者）时，看这一份就够。</p>
+</blockquote>
+<hr />
+<h2 id="_1">一、交接了什么</h2>
+<p>一个可直接运行的静态作品集网站：1 个首页 + 4 个作品详情页 + 图片素材 + 8 份项目文档。全部位于 <code>Assignment5（1）/</code>。</p>
+<h2 id="_2">二、日常怎么维护（重点）</h2>
+<p><strong>改内容 → 只动 <code>other/data.js</code></strong></p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>换姓名/简介/学号</td>
+<td>改 <code>profile</code> 里对应引号内的文字</td>
+</tr>
+<tr>
+<td>换邮箱</td>
+<td>改 <code>profile.email</code></td>
+</tr>
+<tr>
+<td>加/改作品</td>
+<td>改 <code>works</code> 数组里对应那一项的文字；编号 <code>id</code> 与页面 <code>index0N.html</code> 对应</td>
+</tr>
+<tr>
+<td>外链作品（作业二）</td>
+<td>设 <code>works[x].external: true</code>，填 <code>externalUrl</code> 与 <code>externalLabel</code></td>
+</tr>
+<tr>
+<td>改作品详情正文</td>
+<td>改 <code>works[x].detail</code> 里的 <code>background/goal/process/result/reflection</code></td>
+</tr>
+<tr>
+<td>开关互动功能</td>
+<td>改 <code>settings</code>（主题切换/打字机/筛选/统计/进度条/返回顶部）</td>
+</tr>
+<tr>
+<td>改颜色</td>
+<td>改 <code>settings.themeColor</code>，或 <code>style.css</code> 顶部 <code>:root</code> 的变量</td>
+</tr>
+</tbody>
+</table>
+<p>改完刷新浏览器即可，<strong>无需重新构建</strong>。</p>
+<blockquote>
+<p>语法提醒：只替换引号里面的字，保留引号 <code>"</code>、冒号 <code>:</code>、逗号 <code>,</code> 和大括号 <code>{}</code>。</p>
+</blockquote>
+<h2 id="_3">三、本地预览</h2>
+<pre><code># 方式一
+双击 index.html
+
+# 方式二（推荐）
+cd 到本目录
+python -m http.server 8000
+浏览器打开 http://localhost:8000
+</code></pre>
+<h2 id="_4">四、部署步骤</h2>
+<h3 id="github-pages">GitHub Pages</h3>
+<ol>
+<li>新建仓库（如 <code>portfolio</code>），把本目录所有文件上传。</li>
+<li>仓库 Settings → Pages → Source 选 <code>main</code> 分支 / <code>root</code> → Save。</li>
+<li>得到 <code>https://&lt;用户名&gt;.github.io/portfolio/</code>。</li>
+<li>全部用相对路径，子目录部署无需改配置。</li>
+</ol>
+<h3 id="cloudflare-pages">Cloudflare Pages</h3>
+<ol>
+<li>dashboard → Workers &amp; Pages → Create → Pages → Upload assets。</li>
+<li>拖拽整个 <code>Assignment5（1）</code> 文件夹上传（入口是 <code>index.html</code>）。</li>
+<li>部署完成后得到 <code>https://xxx.pages.dev</code>。</li>
+<li>自定义域名：Settings → Custom domains 添加即可。</li>
+</ol>
+<blockquote>
+<p>提交到班级展示站点 <code>https://nwu-newmedia-2026.pages.dev/</code> 时，按老师给的具体路径上传。</p>
+</blockquote>
+<h2 id="_5">五、上线前自检清单</h2>
+<ul>
+<li>[ ] 首页与 4 个二级页面都能打开，返回链接正常。</li>
+<li>[ ] 主题切换、作品筛选、技能展开、复制邮箱、返回顶部均可用。</li>
+<li>[ ] 改 <code>data.js</code> 里的姓名，首页与详情页同步变化。</li>
+<li>[ ] 手机宽度（375px）下无横向滚动，菜单可展开。</li>
+<li>[x] 邮箱为 82649233@qq.com（<code>profile.email</code>）。</li>
+<li>[ ] 作业二外链 <code>https://hjy1356.github.io/posts/</code> 能打开。</li>
+<li>[ ] 无侵权图片、无敏感内容、无外链脚本。</li>
+<li>[ ] 部署链接拿到后回填到 <code>plan.md</code>。</li>
+</ul>
+<h2 id="_6">六、已知限制</h2>
+<ul>
+<li>02/03/04 号作品封面为渐变占位（无截图素材）。</li>
+<li>这两项属于「等用户补料」，不影响站点运行与演示。</li>
+</ul>
+</main>
+<footer class="foot">何静怡 · 个人简历 + 作品集 · 项目文档</footer>
+<script>
+(function(){
+  var b=document.getElementById('theme-toggle');
+  var saved=null; try{saved=localStorage.getItem('portfolio-theme');}catch(e){}
+  if(saved==='dark')document.documentElement.setAttribute('data-theme','dark');
+  b.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(d)document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme','dark');
+    try{localStorage.setItem('portfolio-theme',d?'light':'dark');}catch(e){}
+    b.textContent=d?'◐ 主题':'☀ 主题';
+  });
+})();
+</script>
+</body>
+</html>

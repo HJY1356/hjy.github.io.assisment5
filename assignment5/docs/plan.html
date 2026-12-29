@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>项目计划 · 项目文档</title>
+<style>
+:root { --paper:#FAF8F5; --ink:#202622; --ink-soft:#5E6A62; --line:#DFDAD2;
+  --accent:#3F6B5E; --accent-2:#C8794A; --dark:#1B2420; --card:#FFFFFF;
+  --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif; }
+:root[data-theme="dark"] { --paper:#141A17; --ink:#E8EDE9; --ink-soft:#9AA79F;
+  --line:#2C3731; --card:#1B241F; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:var(--sans); color:var(--ink); background:var(--paper); line-height:1.8;
+  -webkit-font-smoothing:antialiased; transition:background .3s,color .3s; }
+.wrap { max-width:880px; margin:0 auto; padding:0 24px; }
+.top { position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between;
+  padding:14px 28px; background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+.top .brand { font-family:var(--serif); font-weight:700; font-size:16px; }
+.top .brand span { color:var(--accent); font-weight:400; }
+.top .ops { display:flex; gap:10px; align-items:center; }
+.top a, .top button { font-size:13px; color:var(--accent); border:1px solid var(--line);
+  background:var(--card); padding:7px 14px; border-radius:20px; cursor:pointer; text-decoration:none; font-family:inherit; }
+.top a:hover, .top button:hover { border-color:var(--accent); }
+.hero { background:var(--dark); color:#F5F1EA; padding:52px 0 44px; }
+.hero .kicker { color:#E0A67C; font-size:12px; letter-spacing:3px; }
+.hero h1 { font-family:var(--serif); font-size:clamp(28px,4vw,40px); margin:10px 0 8px; }
+.hero .desc { color:#C1CCC4; font-size:14px; }
+.content { padding:38px 0 80px; }
+.content h1 { font-family:var(--serif); font-size:30px; margin:0 0 20px; }
+.content h2 { font-family:var(--serif); font-size:22px; margin:34px 0 14px; padding-left:12px;
+  border-left:4px solid var(--accent); }
+.content h3 { font-size:17px; margin:24px 0 10px; color:var(--accent); }
+.content p { margin:12px 0; color:var(--ink-soft); }
+.content strong { color:var(--ink); }
+.content ul,.content ol { margin:12px 0 12px 24px; color:var(--ink-soft); }
+.content li { margin:6px 0; }
+.content blockquote { margin:18px 0; padding:12px 18px; background:color-mix(in srgb,var(--accent) 8%,var(--card));
+  border-left:3px solid var(--accent); border-radius:0 8px 8px 0; color:var(--ink-soft); font-size:14px; }
+.content code { font-family:Consolas,"Courier New",monospace; font-size:.9em;
+  background:color-mix(in srgb,var(--accent) 10%,var(--card)); color:var(--accent); padding:2px 6px; border-radius:4px; }
+.content pre { margin:18px 0; padding:18px 20px; background:var(--dark); color:#DCE6DF;
+  border-radius:10px; overflow-x:auto; line-height:1.6; }
+.content pre code { background:none; color:inherit; padding:0; font-size:13px; }
+.content table { width:100%; border-collapse:collapse; margin:18px 0; font-size:14px; }
+.content th,.content td { border:1px solid var(--line); padding:10px 12px; text-align:left; }
+.content th { background:color-mix(in srgb,var(--accent) 10%,var(--card)); color:var(--ink); }
+.content td { color:var(--ink-soft); }
+.content hr { border:0; border-top:1px solid var(--line); margin:28px 0; }
+.content a { color:var(--accent-2); text-decoration:underline; }
+.foot { border-top:1px solid var(--line); padding:24px; text-align:center; color:var(--ink-soft); font-size:13px; }
+@media (max-width:600px) { .top { padding:12px 16px; } .content { padding:26px 0 60px; } }
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand">项目文档 <span>/ Docs</span></div>
+  <div class="ops">
+    <button id="theme-toggle" type="button" title="切换浅色/深色">◐ 主题</button>
+    <a href="../index.html#docs">← 返回首页</a>
+  </div>
+</div>
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">过程 · PROJECT DOC</div>
+    <h1>项目计划</h1>
+    <div class="desc">开发计划、素材来源与风险预案</div>
+  </div>
+</header>
+<main class="wrap content">
+<h1 id="plan">PLAN · 项目计划</h1>
+<blockquote>
+<p>周期：2026-12-15（一次性完成）｜阶段产物均可单独验收</p>
+</blockquote>
+<hr />
+<h2 id="_1">一、工作分解</h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>任务</th>
+<th>交付物</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>盘点已有作业素材、确定 4 件作品</td>
+<td>素材清单、作品映射</td>
+<td>✅ 完成</td>
+</tr>
+<tr>
+<td>2</td>
+<td>设计数据结构，集中管理可改内容</td>
+<td><code>other/data.js</code></td>
+<td>✅ 完成</td>
+</tr>
+<tr>
+<td>3</td>
+<td>编写全站样式与主题变量</td>
+<td><code>other/style.css</code></td>
+<td>✅ 完成</td>
+</tr>
+<tr>
+<td>4</td>
+<td>编写渲染与交互脚本</td>
+<td><code>other/main.js</code></td>
+<td>✅ 完成</td>
+</tr>
+<tr>
+<td>5</td>
+<td>生成首页与 4 个二级页面</td>
+<td><code>index.html</code> ~ <code>index04.html</code></td>
+<td>✅ 完成</td>
+</tr>
+<tr>
+<td>6</td>
+<td>补齐项目文档</td>
+<td>8 份 .md</td>
+<td>✅ 完成</td>
+</tr>
+<tr>
+<td>7</td>
+<td>自检 + 本地预览</td>
+<td>验收记录</td>
+<td>✅ 完成</td>
+</tr>
+<tr>
+<td>8</td>
+<td>部署到 Pages（待执行）</td>
+<td>公开链接</td>
+<td>⬜ 待办</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_2">二、素材映射</h2>
+<table>
+<thead>
+<tr>
+<th>已有素材</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assignment1 红楼梦网页及配图</td>
+<td>作品 01 内容与封面</td>
+</tr>
+<tr>
+<td>作业二线上博客 <a href="https://hjy1356.github.io/posts/">https://hjy1356.github.io/posts/</a></td>
+<td>作品 02 内容 + 外链入口</td>
+</tr>
+<tr>
+<td>Assignment3 传播学互动实验室</td>
+<td>作品 03 内容</td>
+</tr>
+<tr>
+<td>Assignment4 媒体如何建构真相</td>
+<td>作品 04 内容</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">三、风险与对策</h2>
+<table>
+<thead>
+<tr>
+<th>风险</th>
+<th>对策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用户无编程基础，不敢改代码</td>
+<td>数据集中到一个文件并加中文注释；附改法对照表</td>
+</tr>
+<tr>
+<td>用户要求删除照片展示</td>
+<td>关于我改为纯文字 + 可展开技能卡</td>
+</tr>
+<tr>
+<td>作业二内容需准确</td>
+<td>抓取线上博客实际内容（Hugo/PaperMod/Obsidian）后写入</td>
+</tr>
+<tr>
+<td>部署后路径失效</td>
+<td>全部使用相对路径，适配子目录部署</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_4">四、后续待办</h2>
+<ol>
+<li>按需补充作品封图（02/03/04 当前为渐变占位）。</li>
+<li>部署到 GitHub Pages / Cloudflare Pages，拿到公开链接填回本文档。</li>
+</ol>
+</main>
+<footer class="foot">何静怡 · 个人简历 + 作品集 · 项目文档</footer>
+<script>
+(function(){
+  var b=document.getElementById('theme-toggle');
+  var saved=null; try{saved=localStorage.getItem('portfolio-theme');}catch(e){}
+  if(saved==='dark')document.documentElement.setAttribute('data-theme','dark');
+  b.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(d)document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme','dark');
+    try{localStorage.setItem('portfolio-theme',d?'light':'dark');}catch(e){}
+    b.textContent=d?'◐ 主题':'☀ 主题';
+  });
+})();
+</script>
+</body>
+</html>

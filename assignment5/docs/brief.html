@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>任务书 · 项目文档</title>
+<style>
+:root { --paper:#FAF8F5; --ink:#202622; --ink-soft:#5E6A62; --line:#DFDAD2;
+  --accent:#3F6B5E; --accent-2:#C8794A; --dark:#1B2420; --card:#FFFFFF;
+  --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif; }
+:root[data-theme="dark"] { --paper:#141A17; --ink:#E8EDE9; --ink-soft:#9AA79F;
+  --line:#2C3731; --card:#1B241F; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:var(--sans); color:var(--ink); background:var(--paper); line-height:1.8;
+  -webkit-font-smoothing:antialiased; transition:background .3s,color .3s; }
+.wrap { max-width:880px; margin:0 auto; padding:0 24px; }
+.top { position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between;
+  padding:14px 28px; background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+.top .brand { font-family:var(--serif); font-weight:700; font-size:16px; }
+.top .brand span { color:var(--accent); font-weight:400; }
+.top .ops { display:flex; gap:10px; align-items:center; }
+.top a, .top button { font-size:13px; color:var(--accent); border:1px solid var(--line);
+  background:var(--card); padding:7px 14px; border-radius:20px; cursor:pointer; text-decoration:none; font-family:inherit; }
+.top a:hover, .top button:hover { border-color:var(--accent); }
+.hero { background:var(--dark); color:#F5F1EA; padding:52px 0 44px; }
+.hero .kicker { color:#E0A67C; font-size:12px; letter-spacing:3px; }
+.hero h1 { font-family:var(--serif); font-size:clamp(28px,4vw,40px); margin:10px 0 8px; }
+.hero .desc { color:#C1CCC4; font-size:14px; }
+.content { padding:38px 0 80px; }
+.content h1 { font-family:var(--serif); font-size:30px; margin:0 0 20px; }
+.content h2 { font-family:var(--serif); font-size:22px; margin:34px 0 14px; padding-left:12px;
+  border-left:4px solid var(--accent); }
+.content h3 { font-size:17px; margin:24px 0 10px; color:var(--accent); }
+.content p { margin:12px 0; color:var(--ink-soft); }
+.content strong { color:var(--ink); }
+.content ul,.content ol { margin:12px 0 12px 24px; color:var(--ink-soft); }
+.content li { margin:6px 0; }
+.content blockquote { margin:18px 0; padding:12px 18px; background:color-mix(in srgb,var(--accent) 8%,var(--card));
+  border-left:3px solid var(--accent); border-radius:0 8px 8px 0; color:var(--ink-soft); font-size:14px; }
+.content code { font-family:Consolas,"Courier New",monospace; font-size:.9em;
+  background:color-mix(in srgb,var(--accent) 10%,var(--card)); color:var(--accent); padding:2px 6px; border-radius:4px; }
+.content pre { margin:18px 0; padding:18px 20px; background:var(--dark); color:#DCE6DF;
+  border-radius:10px; overflow-x:auto; line-height:1.6; }
+.content pre code { background:none; color:inherit; padding:0; font-size:13px; }
+.content table { width:100%; border-collapse:collapse; margin:18px 0; font-size:14px; }
+.content th,.content td { border:1px solid var(--line); padding:10px 12px; text-align:left; }
+.content th { background:color-mix(in srgb,var(--accent) 10%,var(--card)); color:var(--ink); }
+.content td { color:var(--ink-soft); }
+.content hr { border:0; border-top:1px solid var(--line); margin:28px 0; }
+.content a { color:var(--accent-2); text-decoration:underline; }
+.foot { border-top:1px solid var(--line); padding:24px; text-align:center; color:var(--ink-soft); font-size:13px; }
+@media (max-width:600px) { .top { padding:12px 16px; } .content { padding:26px 0 60px; } }
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand">项目文档 <span>/ Docs</span></div>
+  <div class="ops">
+    <button id="theme-toggle" type="button" title="切换浅色/深色">◐ 主题</button>
+    <a href="../index.html#docs">← 返回首页</a>
+  </div>
+</div>
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">需求 · PROJECT DOC</div>
+    <h1>任务书</h1>
+    <div class="desc">课程作业原始要求与交付清单</div>
+  </div>
+</header>
+<main class="wrap content">
+<h1 id="brief">BRIEF · 任务书</h1>
+<blockquote>
+<p>来源：课程作业要求（第 17–18 周课堂汇报作品展示）</p>
+</blockquote>
+<hr />
+<h2 id="_1">一、题目</h2>
+<p>设计并制作自己的个人网站。</p>
+<h2 id="_2">二、内容</h2>
+<p>个人简历 + 作品集。</p>
+<h2 id="_3">三、工具</h2>
+<ul>
+<li>模型：deepseek v4.1 flash</li>
+<li>Agent：workbuddy / 豆包工作 / codex / ds harness</li>
+<li>其他：node.js + three.js + React / Vue</li>
+</ul>
+<blockquote>
+<p>本实现选用轻量的原生 HTML / CSS / JavaScript，动效由 Canvas 实现，等价满足「交互 / 动效」要求，且无需构建、可手动修改。工具选择属实现路径差异，不影响交付目标。</p>
+</blockquote>
+<h2 id="_4">四、数据</h2>
+<ul>
+<li>简历信息：<code>info.md</code>（照片展示已按要求删除）</li>
+<li>4 次 assignment / 4 个代表作：见 <code>works</code> 数组与 <code>index01</code>–<code>index04</code></li>
+</ul>
+<h2 id="_5">五、项目文档</h2>
+<p>说明书 Readme.md / 任务书 Brief.md / 产品需求文档 PRD.md / 项目计划 Plan.md / 设计规范 Design.md / 技能 Skills.md / Agent 行为准则 Agent.md / 交接说明 Handoff.md —— 本目录齐备。</p>
+<h2 id="_6">六、部署</h2>
+<p>GitHub Pages / Cloudflare Pages。</p>
+<h2 id="_7">七、网站结构</h2>
+<pre><code>assignment5/
+├── index.html              # 首页
+│   ├── index01.html        # 二级页面
+│   ├── index02.html        # 二级页面
+│   ├── index03.html        # 二级页面
+│   └── index04.html        # 二级页面
+├── images/
+├── other/
+├── readme.md
+├── plan.md
+├── design.md
+├── agent.md
+└── handoff.md
+</code></pre>
+<h2 id="_8">八、注意事项与验收</h2>
+<table>
+<thead>
+<tr>
+<th>要求</th>
+<th>落实情况</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一人一题（站）</td>
+<td>单人站点，内容为本人简历与作品</td>
+</tr>
+<tr>
+<td>交互 / 动效</td>
+<td>粒子背景、滚动揭示、技能条动画、卡片 hover、平滑锚点</td>
+</tr>
+<tr>
+<td>内容审核 / 合规</td>
+<td>无侵权素材、无敏感内容、无外链追踪</td>
+</tr>
+<tr>
+<td>17–18 周课堂汇报展示</td>
+<td>静态站点，任意浏览器 F 11 或全屏即可演示</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_9">九、提交地址</h2>
+<p>https://nwu-newmedia-2026.pages.dev/ （班级展示站点）</p>
+</main>
+<footer class="foot">何静怡 · 个人简历 + 作品集 · 项目文档</footer>
+<script>
+(function(){
+  var b=document.getElementById('theme-toggle');
+  var saved=null; try{saved=localStorage.getItem('portfolio-theme');}catch(e){}
+  if(saved==='dark')document.documentElement.setAttribute('data-theme','dark');
+  b.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(d)document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme','dark');
+    try{localStorage.setItem('portfolio-theme',d?'light':'dark');}catch(e){}
+    b.textContent=d?'◐ 主题':'☀ 主题';
+  });
+})();
+</script>
+</body>
+</html>

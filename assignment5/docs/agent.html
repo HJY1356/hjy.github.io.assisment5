@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent 准则 · 项目文档</title>
+<style>
+:root { --paper:#FAF8F5; --ink:#202622; --ink-soft:#5E6A62; --line:#DFDAD2;
+  --accent:#3F6B5E; --accent-2:#C8794A; --dark:#1B2420; --card:#FFFFFF;
+  --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif; }
+:root[data-theme="dark"] { --paper:#141A17; --ink:#E8EDE9; --ink-soft:#9AA79F;
+  --line:#2C3731; --card:#1B241F; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:var(--sans); color:var(--ink); background:var(--paper); line-height:1.8;
+  -webkit-font-smoothing:antialiased; transition:background .3s,color .3s; }
+.wrap { max-width:880px; margin:0 auto; padding:0 24px; }
+.top { position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between;
+  padding:14px 28px; background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+.top .brand { font-family:var(--serif); font-weight:700; font-size:16px; }
+.top .brand span { color:var(--accent); font-weight:400; }
+.top .ops { display:flex; gap:10px; align-items:center; }
+.top a, .top button { font-size:13px; color:var(--accent); border:1px solid var(--line);
+  background:var(--card); padding:7px 14px; border-radius:20px; cursor:pointer; text-decoration:none; font-family:inherit; }
+.top a:hover, .top button:hover { border-color:var(--accent); }
+.hero { background:var(--dark); color:#F5F1EA; padding:52px 0 44px; }
+.hero .kicker { color:#E0A67C; font-size:12px; letter-spacing:3px; }
+.hero h1 { font-family:var(--serif); font-size:clamp(28px,4vw,40px); margin:10px 0 8px; }
+.hero .desc { color:#C1CCC4; font-size:14px; }
+.content { padding:38px 0 80px; }
+.content h1 { font-family:var(--serif); font-size:30px; margin:0 0 20px; }
+.content h2 { font-family:var(--serif); font-size:22px; margin:34px 0 14px; padding-left:12px;
+  border-left:4px solid var(--accent); }
+.content h3 { font-size:17px; margin:24px 0 10px; color:var(--accent); }
+.content p { margin:12px 0; color:var(--ink-soft); }
+.content strong { color:var(--ink); }
+.content ul,.content ol { margin:12px 0 12px 24px; color:var(--ink-soft); }
+.content li { margin:6px 0; }
+.content blockquote { margin:18px 0; padding:12px 18px; background:color-mix(in srgb,var(--accent) 8%,var(--card));
+  border-left:3px solid var(--accent); border-radius:0 8px 8px 0; color:var(--ink-soft); font-size:14px; }
+.content code { font-family:Consolas,"Courier New",monospace; font-size:.9em;
+  background:color-mix(in srgb,var(--accent) 10%,var(--card)); color:var(--accent); padding:2px 6px; border-radius:4px; }
+.content pre { margin:18px 0; padding:18px 20px; background:var(--dark); color:#DCE6DF;
+  border-radius:10px; overflow-x:auto; line-height:1.6; }
+.content pre code { background:none; color:inherit; padding:0; font-size:13px; }
+.content table { width:100%; border-collapse:collapse; margin:18px 0; font-size:14px; }
+.content th,.content td { border:1px solid var(--line); padding:10px 12px; text-align:left; }
+.content th { background:color-mix(in srgb,var(--accent) 10%,var(--card)); color:var(--ink); }
+.content td { color:var(--ink-soft); }
+.content hr { border:0; border-top:1px solid var(--line); margin:28px 0; }
+.content a { color:var(--accent-2); text-decoration:underline; }
+.foot { border-top:1px solid var(--line); padding:24px; text-align:center; color:var(--ink-soft); font-size:13px; }
+@media (max-width:600px) { .top { padding:12px 16px; } .content { padding:26px 0 60px; } }
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand">项目文档 <span>/ Docs</span></div>
+  <div class="ops">
+    <button id="theme-toggle" type="button" title="切换浅色/深色">◐ 主题</button>
+    <a href="../index.html#docs">← 返回首页</a>
+  </div>
+</div>
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">资料 · PROJECT DOC</div>
+    <h1>Agent 准则</h1>
+    <div class="desc">协作边界与内容原则</div>
+  </div>
+</header>
+<main class="wrap content">
+<h1 id="agent-agent">AGENT · Agent 行为准则</h1>
+<blockquote>
+<p>本项目由 AI Agent 协助生成。本文件记录协作约定，便于复核与续作。</p>
+</blockquote>
+<hr />
+<h2 id="_1">一、角色</h2>
+<p>Agent 承担「建站执行者」角色：盘点素材、设计数据结构、编写页面与文档、自检预览。用户是内容负责人与最终审核人。</p>
+<h2 id="_2">二、行为准则</h2>
+<ol>
+<li><strong>先读后写</strong>：动手前先读知识库规则、已有作业与目录结构，不凭空编造用户经历。</li>
+<li><strong>少问多干</strong>：能从已有材料判断的（如姓名、作品），先采用有依据的默认值；确实缺的信息用占位并明确标注。</li>
+<li><strong>不编造</strong>：作业二以用户给的真实线上博客为准（抓取后写入），不虚构；邮箱按用户给定值填写。</li>
+<li><strong>可手改优先</strong>：一切易变内容必须集中到 <code>data.js</code>，不散落在 HTML 里。</li>
+<li><strong>合规审查</strong>：只用自有/自绘素材，不加外链脚本与追踪代码，内容不含敏感信息。</li>
+<li><strong>改动可追溯</strong>：新增文档与结构在 <code>handoff.md</code>、<code>plan.md</code> 中登记。</li>
+</ol>
+<h2 id="_3">三、数据来源与依据</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>姓名、学号</td>
+<td>知识库压缩包 <code>2025206004何静怡Assignment1.zip</code>；学号按用户要求更正为 2025106004</td>
+</tr>
+<tr>
+<td>专业方向</td>
+<td>目录名「新媒体交互设计」+ 作业说明内容</td>
+</tr>
+<tr>
+<td>4 件作品</td>
+<td>Assignment1/3/4 的标题与作业说明；Assignment2 为空</td>
+</tr>
+<tr>
+<td>视觉风格</td>
+<td>用户偏好文档 + 作业 4 的红黑风格经验；本次改用更中性的编辑式风格</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_4">四、明确未做</h2>
+<ul>
+<li>邮箱按用户给定值 82649233@qq.com 填写。</li>
+<li>按用户要求删除了照片展示，未保留头像区。</li>
+<li>未引入 React / Vue / three.js 等需要构建或联网的依赖——改用原生实现以满足「可手改、离线可用」的核心诉求，此取舍已在 <code>brief.md</code> 说明。</li>
+</ul>
+<h2 id="_5">五、续作提示</h2>
+<p>若继续由 Agent 维护：先读 <code>readme.md</code> 了解结构，改内容一律动 <code>data.js</code>，改样式一律动 <code>style.css</code> 的 <code>:root</code>，改完跑一遍 <code>handoff.md</code> 的自检清单。</p>
+</main>
+<footer class="foot">何静怡 · 个人简历 + 作品集 · 项目文档</footer>
+<script>
+(function(){
+  var b=document.getElementById('theme-toggle');
+  var saved=null; try{saved=localStorage.getItem('portfolio-theme');}catch(e){}
+  if(saved==='dark')document.documentElement.setAttribute('data-theme','dark');
+  b.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(d)document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme','dark');
+    try{localStorage.setItem('portfolio-theme',d?'light':'dark');}catch(e){}
+    b.textContent=d?'◐ 主题':'☀ 主题';
+  });
+})();
+</script>
+</body>
+</html>

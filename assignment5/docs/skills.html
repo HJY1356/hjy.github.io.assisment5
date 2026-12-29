@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技能清单 · 项目文档</title>
+<style>
+:root { --paper:#FAF8F5; --ink:#202622; --ink-soft:#5E6A62; --line:#DFDAD2;
+  --accent:#3F6B5E; --accent-2:#C8794A; --dark:#1B2420; --card:#FFFFFF;
+  --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif; }
+:root[data-theme="dark"] { --paper:#141A17; --ink:#E8EDE9; --ink-soft:#9AA79F;
+  --line:#2C3731; --card:#1B241F; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:var(--sans); color:var(--ink); background:var(--paper); line-height:1.8;
+  -webkit-font-smoothing:antialiased; transition:background .3s,color .3s; }
+.wrap { max-width:880px; margin:0 auto; padding:0 24px; }
+.top { position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between;
+  padding:14px 28px; background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+.top .brand { font-family:var(--serif); font-weight:700; font-size:16px; }
+.top .brand span { color:var(--accent); font-weight:400; }
+.top .ops { display:flex; gap:10px; align-items:center; }
+.top a, .top button { font-size:13px; color:var(--accent); border:1px solid var(--line);
+  background:var(--card); padding:7px 14px; border-radius:20px; cursor:pointer; text-decoration:none; font-family:inherit; }
+.top a:hover, .top button:hover { border-color:var(--accent); }
+.hero { background:var(--dark); color:#F5F1EA; padding:52px 0 44px; }
+.hero .kicker { color:#E0A67C; font-size:12px; letter-spacing:3px; }
+.hero h1 { font-family:var(--serif); font-size:clamp(28px,4vw,40px); margin:10px 0 8px; }
+.hero .desc { color:#C1CCC4; font-size:14px; }
+.content { padding:38px 0 80px; }
+.content h1 { font-family:var(--serif); font-size:30px; margin:0 0 20px; }
+.content h2 { font-family:var(--serif); font-size:22px; margin:34px 0 14px; padding-left:12px;
+  border-left:4px solid var(--accent); }
+.content h3 { font-size:17px; margin:24px 0 10px; color:var(--accent); }
+.content p { margin:12px 0; color:var(--ink-soft); }
+.content strong { color:var(--ink); }
+.content ul,.content ol { margin:12px 0 12px 24px; color:var(--ink-soft); }
+.content li { margin:6px 0; }
+.content blockquote { margin:18px 0; padding:12px 18px; background:color-mix(in srgb,var(--accent) 8%,var(--card));
+  border-left:3px solid var(--accent); border-radius:0 8px 8px 0; color:var(--ink-soft); font-size:14px; }
+.content code { font-family:Consolas,"Courier New",monospace; font-size:.9em;
+  background:color-mix(in srgb,var(--accent) 10%,var(--card)); color:var(--accent); padding:2px 6px; border-radius:4px; }
+.content pre { margin:18px 0; padding:18px 20px; background:var(--dark); color:#DCE6DF;
+  border-radius:10px; overflow-x:auto; line-height:1.6; }
+.content pre code { background:none; color:inherit; padding:0; font-size:13px; }
+.content table { width:100%; border-collapse:collapse; margin:18px 0; font-size:14px; }
+.content th,.content td { border:1px solid var(--line); padding:10px 12px; text-align:left; }
+.content th { background:color-mix(in srgb,var(--accent) 10%,var(--card)); color:var(--ink); }
+.content td { color:var(--ink-soft); }
+.content hr { border:0; border-top:1px solid var(--line); margin:28px 0; }
+.content a { color:var(--accent-2); text-decoration:underline; }
+.foot { border-top:1px solid var(--line); padding:24px; text-align:center; color:var(--ink-soft); font-size:13px; }
+@media (max-width:600px) { .top { padding:12px 16px; } .content { padding:26px 0 60px; } }
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand">项目文档 <span>/ Docs</span></div>
+  <div class="ops">
+    <button id="theme-toggle" type="button" title="切换浅色/深色">◐ 主题</button>
+    <a href="../index.html#docs">← 返回首页</a>
+  </div>
+</div>
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">过程 · PROJECT DOC</div>
+    <h1>技能清单</h1>
+    <div class="desc">技术与能力清单</div>
+  </div>
+</header>
+<main class="wrap content">
+<h1 id="skills">SKILLS · 技能清单</h1>
+<blockquote>
+<p>网站中展示的技能取自 <code>other/data.js</code> 的 <code>skills</code> 数组，本文件是说明与备份。</p>
+</blockquote>
+<hr />
+<h2 id="_1">一、展示技能（网站可见）</h2>
+<table>
+<thead>
+<tr>
+<th>技能</th>
+<th>熟练度</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>交互设计</td>
+<td>85%</td>
+<td>信息架构 / 用户路径</td>
+</tr>
+<tr>
+<td>前端实现</td>
+<td>70%</td>
+<td>HTML / CSS / JavaScript</td>
+</tr>
+<tr>
+<td>视觉表达</td>
+<td>80%</td>
+<td>版式 / 色彩 / 动效</td>
+</tr>
+<tr>
+<td>内容叙事</td>
+<td>90%</td>
+<td>文案 / 故事线 / 传播框架</td>
+</tr>
+<tr>
+<td>工具链</td>
+<td>75%</td>
+<td>Figma / AI 协作 / Git</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_2">二、制作本网站用到的能力</h2>
+<ul>
+<li><strong>内容架构</strong>：把简历拆成「关于 / 作品 / 经历 / 联系」四块，建立清晰阅读路径。</li>
+<li><strong>数据抽象</strong>：把易变内容抽成 <code>data.js</code>，实现内容与表现分离。</li>
+<li><strong>原生前端</strong>：HTML 语义化结构 + CSS 变量主题 + 原生 JS 渲染与 Canvas 动效。</li>
+<li><strong>响应式实现</strong>：媒体查询适配移动端，导航折叠。</li>
+<li><strong>文档写作</strong>：任务书、PRD、计划、设计规范、交接说明全套齐备。</li>
+</ul>
+<h2 id="_3">三、如何更新技能</h2>
+<p>改 <code>other/data.js</code>：</p>
+<pre><code class="language-js">skills: [
+  { name: &quot;交互设计&quot;, level: 85, note: &quot;信息架构 / 用户路径&quot; },
+  // 复制一行改一项；level 是 0–100 的数字，对应技能条长度
+]
+</code></pre>
+<p>改完刷新网页，技能条动画会重新播放。</p>
+</main>
+<footer class="foot">何静怡 · 个人简历 + 作品集 · 项目文档</footer>
+<script>
+(function(){
+  var b=document.getElementById('theme-toggle');
+  var saved=null; try{saved=localStorage.getItem('portfolio-theme');}catch(e){}
+  if(saved==='dark')document.documentElement.setAttribute('data-theme','dark');
+  b.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(d)document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme','dark');
+    try{localStorage.setItem('portfolio-theme',d?'light':'dark');}catch(e){}
+    b.textContent=d?'◐ 主题':'☀ 主题';
+  });
+})();
+</script>
+</body>
+</html>

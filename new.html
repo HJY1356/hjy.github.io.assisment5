@@ -243,9 +243,54 @@ a { color:inherit; text-decoration:none; }
 .reveal { opacity:0; transform:translateY(24px); transition:opacity .7s ease,transform .7s ease; }
 .reveal.in { opacity:1; transform:none; }
 
+/* ---------- 互动增强：配色切换器 / 导航高亮 / 卡片光晕 / 点击涟漪 ---------- */
+.palette { display:flex; align-items:center; gap:7px; margin-right:14px; }
+.palette-dot {
+  width:14px; height:14px; border-radius:50%; border:2px solid transparent;
+  background:var(--dot); cursor:pointer; padding:0; position:relative;
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--dot) 40%,transparent);
+  transition:transform .2s,box-shadow .2s;
+}
+.palette-dot:hover { transform:scale(1.25); }
+.palette-dot.active { box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--dot); transform:scale(1.15); }
+.nav .links a.active { color:var(--ink); }
+.nav .links a.active::after { width:100%; }
+
+.work-card, .doc-card { position:relative; overflow:hidden; }
+.work-card::before, .doc-card::before {
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:1;
+  background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),
+    color-mix(in srgb,var(--accent) 14%,transparent),transparent 65%);
+  opacity:0; transition:opacity .3s;
+}
+.work-card:hover::before, .doc-card:hover::before { opacity:1; }
+.work-card:hover, .doc-card:hover {
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px);
+}
+.work-card > *, .doc-card > * { position:relative; z-index:2; }
+
+.click-ripple {
+  position:fixed; width:14px; height:14px; border-radius:50%; pointer-events:none; z-index:999;
+  background:color-mix(in srgb,var(--accent) 45%,transparent);
+  transform:translate(-50%,-50%) scale(0);
+  animation:rippleOut .65s ease-out forwards;
+}
+@keyframes rippleOut {
+  to { transform:translate(-50%,-50%) scale(9); opacity:0; }
+}
+.global-toast {
+  position:fixed; bottom:28px; left:50%; z-index:1000;
+  transform:translateX(-50%) translateY(14px); opacity:0; pointer-events:none;
+  background:var(--dark); color:#F5F1EA; padding:10px 20px; border-radius:999px;
+  font-size:13px; letter-spacing:.5px; box-shadow:0 10px 30px rgba(0,0,0,.22);
+  transition:opacity .25s,transform .25s;
+}
+.global-toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
 /* ---------- 响应式 ---------- */
 @media (max-width:820px) {
   .nav { padding:12px 18px; }
+  .palette { display:none; }
   .nav-toggle { display:block; margin-left:12px; }
   .nav .links { display:none; position:absolute; top:100%; left:0; right:0; background:var(--paper);
     flex-direction:column; gap:0; padding:10px 20px; border-bottom:1px solid var(--line); margin:0; }
@@ -265,7 +310,7 @@ a { color:inherit; text-decoration:none; }
   .docs-grid { grid-template-columns:1fr; }
 }
 @media print {
-  .nav,.scroll-hint,#hero-canvas,.back-top,.progress-bar { display:none; }
+  .nav,.scroll-hint,#hero-canvas,.back-top,.progress-bar,.palette,.click-ripple,.global-toast { display:none; }
   .reveal { opacity:1; transform:none; }
 }
 
@@ -643,7 +688,7 @@ const SITE_DATA = {
 
   if (!D) { console.warn("data.js 未加载"); return; }
 
-  /* ---------- 主题：预设色 + 浅/深切换（记住选择） ---------- */
+  /* ---------- 主题：预设色 + 浅/深切换 + 配色切换器（记住选择） ---------- */
   var THEME_COLORS = {
     green: ["#3F6B5E", "#C8794A", "#1B2420"],
     blue:  ["#3A6EA5", "#E08E45", "#16212E"],
@@ -651,29 +696,78 @@ const SITE_DATA = {
     purple:["#6B5AA6", "#C8799A", "#1D1828"],
     orange:["#C26A2C", "#3F6B5E", "#241A14"]
   };
-  function applyPreset() {
-    var c = THEME_COLORS[S.themeColor] || THEME_COLORS.green;
+  var PRESET_NAMES = { green: "松绿", blue: "霁蓝", red: "绛红", purple: "暮紫", orange: "暖橙" };
+  var currentPreset = S.themeColor || "green";
+  function applyPreset(name) {
+    if (name && THEME_COLORS[name]) currentPreset = name;
+    var c = THEME_COLORS[currentPreset] || THEME_COLORS.green;
     var r = document.documentElement.style;
     r.setProperty("--accent", c[0]);
     r.setProperty("--accent-2", c[1]);
     r.setProperty("--dark", c[2]);
+    document.documentElement.setAttribute("data-preset", currentPreset);
+    Array.prototype.forEach.call(document.querySelectorAll(".palette-dot"), function (d) {
+      var on = d.getAttribute("data-preset") === currentPreset;
+      d.classList.toggle("active", on);
+      d.setAttribute("aria-pressed", on ? "true" : "false");
+    });
   }
   function initTheme() {
+    var savedPreset = null, saved = null;
+    try { savedPreset = localStorage.getItem("portfolio-preset"); saved = localStorage.getItem("portfolio-theme"); } catch (e) {}
+    if (savedPreset && THEME_COLORS[savedPreset]) currentPreset = savedPreset;
     applyPreset();
-    var saved = null;
-    try { saved = localStorage.getItem("portfolio-theme"); } catch (e) {}
     if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
     var btn = $("theme-toggle");
-    if (!btn) return;
-    if (S.allowThemeSwitch === false) { btn.style.display = "none"; return; }
-    btn.addEventListener("click", function () {
-      var isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      if (isDark) document.documentElement.removeAttribute("data-theme");
-      else document.documentElement.setAttribute("data-theme", "dark");
-      try { localStorage.setItem("portfolio-theme", isDark ? "light" : "dark"); } catch (e) {}
-      btn.textContent = isDark ? "◐" : "☀";
-    });
-    if (document.documentElement.getAttribute("data-theme") === "dark") btn.textContent = "☀";
+    if (btn && S.allowThemeSwitch !== false) {
+      btn.addEventListener("click", function () {
+        var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        if (isDark) document.documentElement.removeAttribute("data-theme");
+        else document.documentElement.setAttribute("data-theme", "dark");
+        try { localStorage.setItem("portfolio-theme", isDark ? "light" : "dark"); } catch (e) {}
+        btn.textContent = isDark ? "◐" : "☀";
+      });
+      if (document.documentElement.getAttribute("data-theme") === "dark") btn.textContent = "☀";
+    } else if (btn) { btn.style.display = "none"; }
+
+    // 配色切换器：动态注入到导航，点击实时换主题色并记忆
+    var nav = document.querySelector(".nav");
+    if (nav && S.allowThemeSwitch !== false) {
+      var pal = document.createElement("div");
+      pal.className = "palette";
+      pal.setAttribute("role", "group");
+      pal.setAttribute("aria-label", "切换主题配色");
+      Object.keys(THEME_COLORS).forEach(function (k) {
+        var dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "palette-dot";
+        dot.setAttribute("data-preset", k);
+        dot.setAttribute("title", PRESET_NAMES[k] + "主题");
+        dot.setAttribute("aria-label", PRESET_NAMES[k] + "主题");
+        dot.style.setProperty("--dot", THEME_COLORS[k][0]);
+        dot.addEventListener("click", function () {
+          applyPreset(k);
+          try { localStorage.setItem("portfolio-preset", k); } catch (e) {}
+          showToast("已切换 · " + PRESET_NAMES[k] + "主题");
+        });
+        pal.appendChild(dot);
+      });
+      nav.appendChild(pal);
+      applyPreset();
+    }
+  }
+  function showToast(msg) {
+    var t = $("global-toast");
+    if (!t) {
+      t = document.createElement("div");
+      t.className = "global-toast";
+      t.id = "global-toast";
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._timer);
+    t._timer = setTimeout(function () { t.classList.remove("show"); }, 1800);
   }
 
   /* ---------- 导航 / 进度条 / 返回顶部 ---------- */
@@ -935,13 +1029,9 @@ const SITE_DATA = {
     if (copy) copy.addEventListener("click", function () {
       var mail = safe(p.email);
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(mail).then(showToast, showToast);
-      } else { showToast(); }
-      function showToast() {
-        var t = $("toast"); if (!t) return;
-        t.classList.add("show");
-        setTimeout(function () { t.classList.remove("show"); }, 1800);
-      }
+        navigator.clipboard.writeText(mail).then(function () { showToast("已复制邮箱 ✓"); },
+                                       function () { showToast("邮箱：" + mail); });
+      } else { showToast("邮箱：" + mail); }
     });
   }
 
@@ -1016,6 +1106,61 @@ const SITE_DATA = {
     resize(); draw();
   }
 
+  /* ---------- 导航滚动高亮（scrollspy） ---------- */
+  function initScrollSpy() {
+    var links = document.querySelectorAll(".nav .links a[href^='#']");
+    if (!links.length || !("IntersectionObserver" in window)) return;
+    var map = {};
+    Array.prototype.forEach.call(links, function (a) {
+      var sec = document.querySelector(a.getAttribute("href"));
+      if (sec) map[sec.id] = a;
+    });
+    var ids = Object.keys(map);
+    if (!ids.length) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        Array.prototype.forEach.call(links, function (a) { a.classList.remove("active"); });
+        if (map[en.target.id]) map[en.target.id].classList.add("active");
+      });
+    }, { rootMargin: "-35% 0px -55% 0px", threshold: 0 });
+    ids.forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+  }
+
+  /* ---------- 卡片 3D 微倾 + 光晕跟随 ---------- */
+  function initCardTilt() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var cards = document.querySelectorAll(".work-card, .doc-card");
+    Array.prototype.forEach.call(cards, function (card) {
+      card.addEventListener("mousemove", function (e) {
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        card.style.setProperty("--mx", (x * 100) + "%");
+        card.style.setProperty("--my", (y * 100) + "%");
+        card.style.setProperty("--rx", ((0.5 - y) * 5).toFixed(2) + "deg");
+        card.style.setProperty("--ry", ((x - 0.5) * 5).toFixed(2) + "deg");
+      });
+      card.addEventListener("mouseleave", function () {
+        card.style.setProperty("--rx", "0deg");
+        card.style.setProperty("--ry", "0deg");
+      });
+    });
+  }
+
+  /* ---------- 点击涟漪 ---------- */
+  function initRipple() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.addEventListener("click", function (e) {
+      if (e.target && e.target.closest && e.target.closest("button, a")) return;
+      var r = document.createElement("span");
+      r.className = "click-ripple";
+      r.style.left = e.clientX + "px";
+      r.style.top = e.clientY + "px";
+      document.body.appendChild(r);
+      setTimeout(function () { r.remove(); }, 650);
+    });
+  }
+
   /* ---------- 启动 ---------- */
   initTheme();
   initNav();
@@ -1024,6 +1169,9 @@ const SITE_DATA = {
   initReveal();
   initSkillBars();
   initParticles();
+  initScrollSpy();
+  initCardTilt();
+  initRipple();
 })();
 
   </script>

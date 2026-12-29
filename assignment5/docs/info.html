@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>简历信息 · 项目文档</title>
+<style>
+:root { --paper:#FAF8F5; --ink:#202622; --ink-soft:#5E6A62; --line:#DFDAD2;
+  --accent:#3F6B5E; --accent-2:#C8794A; --dark:#1B2420; --card:#FFFFFF;
+  --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif; }
+:root[data-theme="dark"] { --paper:#141A17; --ink:#E8EDE9; --ink-soft:#9AA79F;
+  --line:#2C3731; --card:#1B241F; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:var(--sans); color:var(--ink); background:var(--paper); line-height:1.8;
+  -webkit-font-smoothing:antialiased; transition:background .3s,color .3s; }
+.wrap { max-width:880px; margin:0 auto; padding:0 24px; }
+.top { position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between;
+  padding:14px 28px; background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+.top .brand { font-family:var(--serif); font-weight:700; font-size:16px; }
+.top .brand span { color:var(--accent); font-weight:400; }
+.top .ops { display:flex; gap:10px; align-items:center; }
+.top a, .top button { font-size:13px; color:var(--accent); border:1px solid var(--line);
+  background:var(--card); padding:7px 14px; border-radius:20px; cursor:pointer; text-decoration:none; font-family:inherit; }
+.top a:hover, .top button:hover { border-color:var(--accent); }
+.hero { background:var(--dark); color:#F5F1EA; padding:52px 0 44px; }
+.hero .kicker { color:#E0A67C; font-size:12px; letter-spacing:3px; }
+.hero h1 { font-family:var(--serif); font-size:clamp(28px,4vw,40px); margin:10px 0 8px; }
+.hero .desc { color:#C1CCC4; font-size:14px; }
+.content { padding:38px 0 80px; }
+.content h1 { font-family:var(--serif); font-size:30px; margin:0 0 20px; }
+.content h2 { font-family:var(--serif); font-size:22px; margin:34px 0 14px; padding-left:12px;
+  border-left:4px solid var(--accent); }
+.content h3 { font-size:17px; margin:24px 0 10px; color:var(--accent); }
+.content p { margin:12px 0; color:var(--ink-soft); }
+.content strong { color:var(--ink); }
+.content ul,.content ol { margin:12px 0 12px 24px; color:var(--ink-soft); }
+.content li { margin:6px 0; }
+.content blockquote { margin:18px 0; padding:12px 18px; background:color-mix(in srgb,var(--accent) 8%,var(--card));
+  border-left:3px solid var(--accent); border-radius:0 8px 8px 0; color:var(--ink-soft); font-size:14px; }
+.content code { font-family:Consolas,"Courier New",monospace; font-size:.9em;
+  background:color-mix(in srgb,var(--accent) 10%,var(--card)); color:var(--accent); padding:2px 6px; border-radius:4px; }
+.content pre { margin:18px 0; padding:18px 20px; background:var(--dark); color:#DCE6DF;
+  border-radius:10px; overflow-x:auto; line-height:1.6; }
+.content pre code { background:none; color:inherit; padding:0; font-size:13px; }
+.content table { width:100%; border-collapse:collapse; margin:18px 0; font-size:14px; }
+.content th,.content td { border:1px solid var(--line); padding:10px 12px; text-align:left; }
+.content th { background:color-mix(in srgb,var(--accent) 10%,var(--card)); color:var(--ink); }
+.content td { color:var(--ink-soft); }
+.content hr { border:0; border-top:1px solid var(--line); margin:28px 0; }
+.content a { color:var(--accent-2); text-decoration:underline; }
+.foot { border-top:1px solid var(--line); padding:24px; text-align:center; color:var(--ink-soft); font-size:13px; }
+@media (max-width:600px) { .top { padding:12px 16px; } .content { padding:26px 0 60px; } }
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand">项目文档 <span>/ Docs</span></div>
+  <div class="ops">
+    <button id="theme-toggle" type="button" title="切换浅色/深色">◐ 主题</button>
+    <a href="../index.html#docs">← 返回首页</a>
+  </div>
+</div>
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">资料 · PROJECT DOC</div>
+    <h1>简历信息</h1>
+    <div class="desc">个人信息纯文本备份与作品索引</div>
+  </div>
+</header>
+<main class="wrap content">
+<h1 id="infomd">简历信息（info.md）</h1>
+<blockquote>
+<p>这是网站的「内容源」之一。纯文本，随便改。
+网页上显示的文字主要来自 <code>other/data.js</code>，本文件用于备份与快速填写。</p>
+</blockquote>
+<hr />
+<h2 id="_1">基本信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>姓名</td>
+<td>何静怡</td>
+</tr>
+<tr>
+<td>英文名</td>
+<td>Jingyi He</td>
+</tr>
+<tr>
+<td>学号</td>
+<td>2025106004</td>
+</tr>
+<tr>
+<td>专业方向</td>
+<td>新闻传播学 · 新媒体交互设计</td>
+</tr>
+<tr>
+<td>城市</td>
+<td>陕西 · 西安</td>
+</tr>
+<tr>
+<td>状态</td>
+<td>本科学习中</td>
+</tr>
+<tr>
+<td>学习年限</td>
+<td>2025 — 至今</td>
+</tr>
+<tr>
+<td>邮箱</td>
+<td>82649233@qq.com</td>
+</tr>
+<tr>
+<td>个人标语</td>
+<td>在叙事与界面之间，寻找设计的温度。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_2">自我介绍</h2>
+<p>你好，我是何静怡，一名正在学习新媒体交互设计的新闻传播学学生。</p>
+<p>我关心的不是把页面做得多炫，而是让人在点击与滑动之间，真的接收到信息、产生一点感受。</p>
+<p>这几年我做过古典文学的网页解读、传播学知识互动实验，也拆过悬疑叙事里的媒介建构。下面四件作品，是我交出的阶段性回答。</p>
+<h2 id="_3">技能</h2>
+<ul>
+<li>交互设计（85）：信息架构 / 用户路径</li>
+<li>前端实现（70）：HTML / CSS / JavaScript</li>
+<li>视觉表达（80）：版式 / 色彩 / 动效</li>
+<li>内容叙事（90）：文案 / 故事线 / 传播框架</li>
+<li>工具链（75）：Figma / AI 协作 / Git</li>
+</ul>
+<h2 id="4">作品清单（4 件）</h2>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>标题</th>
+<th>类别</th>
+<th>年份</th>
+<th>链接</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>红楼梦 · 名著互动解读</td>
+<td>内容叙事 / 网页设计</td>
+<td>2024</td>
+<td>index01.html</td>
+</tr>
+<tr>
+<td>02</td>
+<td>个人博客 · Hugo 静态化搭建</td>
+<td>博客搭建 / 内容工程</td>
+<td>2025</td>
+<td>index02.html（外链 <a href="https://hjy1356.github.io/posts/">https://hjy1356.github.io/posts/</a>）</td>
+</tr>
+<tr>
+<td>03</td>
+<td>传播学互动实验室</td>
+<td>交互实验 / 知识讲解</td>
+<td>2025</td>
+<td>index03.html</td>
+</tr>
+<tr>
+<td>04</td>
+<td>媒体如何建构真相</td>
+<td>新闻传播 / 叙事拆解</td>
+<td>2025</td>
+<td>index04.html</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>作业二为已上线的个人博客：Hugo + PaperMod 搭建，GitHub Pages 发布，内容用 Markdown 在 Obsidian 本地写作。外链：<a href="https://hjy1356.github.io/posts/">https://hjy1356.github.io/posts/</a></p>
+</blockquote>
+<h2 id="_4">照片</h2>
+<ul>
+<li>按需求已删除个人照片展示，关于我区域改为纯文字 + 可展开技能卡。</li>
+<li>如以后要恢复，把 <code>other/data.js</code> 的 <code>settings.showPhoto</code> 改为 <code>true</code> 即可。</li>
+</ul>
+</main>
+<footer class="foot">何静怡 · 个人简历 + 作品集 · 项目文档</footer>
+<script>
+(function(){
+  var b=document.getElementById('theme-toggle');
+  var saved=null; try{saved=localStorage.getItem('portfolio-theme');}catch(e){}
+  if(saved==='dark')document.documentElement.setAttribute('data-theme','dark');
+  b.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(d)document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme','dark');
+    try{localStorage.setItem('portfolio-theme',d?'light':'dark');}catch(e){}
+    b.textContent=d?'◐ 主题':'☀ 主题';
+  });
+})();
+</script>
+</body>
+</html>
