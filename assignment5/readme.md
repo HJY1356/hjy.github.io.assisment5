@@ -9,8 +9,8 @@
 一个纯静态的个人展示网站：首页是个人简历，四个二级页面是作品详情；每份作品都能一键打开对应的**原作业网页**（已打包在 `works/` 目录）。
 不需要安装任何环境，双击 `index.html` 就能打开，离线也能看。
 
-**线上地址（GitHub Pages）**：https://hjy1356.github.io/portfolio/
-仓库：`https://github.com/HJY1356/portfolio`（公开）。原作业网页入口如 `https://hjy1356.github.io/portfolio/works/a1/index.html`。
+**线上地址（GitHub Pages）**：https://hjy1356.github.io/hjy.github.io.assisment5/assignment5/
+仓库：`https://github.com/HJY1356/hjy.github.io.assisment5`（公开），期末项目全部文件在 `assignment5/` 文件夹；单文件自包含版为 `new.html`（与 `assignment5/new.html` 同内容）。原作业网页入口如 `https://hjy1356.github.io/hjy.github.io.assisment5/assignment5/works/a1/index.html`。
 
 ## 二、目录结构
 
